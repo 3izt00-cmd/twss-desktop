@@ -50,6 +50,9 @@ import dev.chrisbanes.haze.hazeEffect
 /** Height of the sign that runs across the top of the window. */
 internal val DesktopNavigationBarHeight = 76.dp
 
+/** Extra tab width when labels are open; the phone-style bar still uses it. */
+internal val DesktopNavLabelExpansion = 64.dp
+
 @Composable
 internal fun DesktopNavigationBar(
     items: List<FloatingNavigationItem>,

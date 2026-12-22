@@ -82,7 +82,7 @@ internal fun StreamCard(
     outlined: Boolean = false,
 ) {
     val partyLabel = if (isCurrent) null else LocalStreamHighlight.current(stream)
-    val cardShape = RoundedCornerShape(4.dp)
+    val cardShape = RoundedCornerShape(12.dp)
     val badgeImages = stream.badges.filter { it.imageURL.isNotBlank() }
     val labelBadges = stream.badges.filter { it.isLabelBadge() }
     val hasBadges = badgeImages.isNotEmpty() || labelBadges.isNotEmpty() ||
@@ -110,7 +110,7 @@ internal fun StreamCard(
                 if (isCurrent || outlined) {
                     Modifier.border(
                         width = 1.dp,
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.52f),
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
                         shape = cardShape,
                     )
                 } else {

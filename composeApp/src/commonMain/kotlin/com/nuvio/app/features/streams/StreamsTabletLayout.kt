@@ -118,8 +118,6 @@ internal fun TabletStreamsLayout(
         return
     }
 
-    val hazeState = rememberHazeState()
-    val opacity = com.nuvio.app.core.ui.NuvioTokens.Opacity
     val tabletBackdrop = remember(background, poster) {
         background ?: poster
     }
@@ -146,8 +144,6 @@ internal fun TabletStreamsLayout(
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val aspectRatio = maxWidth.value / maxHeight.value
         val isWideLayout = aspectRatio >= 2f
-        val useWideArtworkFrame = aspectRatio > StandardDesktopViewportAspectRatio
-        val cropWideArtwork = aspectRatio > StreamResultsWideArtworkAspectRatio
         val baseArtworkWidth = (maxHeight.value * StandardDesktopViewportAspectRatio).dp.coerceAtMost(maxWidth)
         val artworkWidth = expandingWideArtworkWidthDp(
             maxWidth.value,
@@ -155,20 +151,28 @@ internal fun TabletStreamsLayout(
             StreamResultsWideArtworkAspectRatio,
         ).dp
         val resultsWidth = (baseArtworkWidth * 0.6f).coerceAtMost(maxWidth)
-        val artworkModifier = if (useWideArtworkFrame) {
-            Modifier
-                .align(Alignment.CenterStart)
-                .width(artworkWidth)
-                .fillMaxHeight()
-        } else {
-            Modifier.fillMaxSize()
-        }
+        // The picture fills the page and melts into the page colour under the list.
+        val artworkModifier = Modifier.fillMaxSize()
+        val fadeStops = arrayOf(
+            0.00f to wideFadeColor.copy(alpha = 0.35f),
+            0.25f to wideFadeColor.copy(alpha = 0.55f),
+            0.42f to wideFadeColor.copy(alpha = 0.92f),
+            0.52f to wideFadeColor,
+            1.00f to wideFadeColor,
+        )
+        val rightToLeft = LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+        val pageFade = Brush.horizontalGradient(
+            colorStops = if (rightToLeft) {
+                fadeStops.map { (stop, color) -> (1f - stop) to color }.reversed().toTypedArray()
+            } else {
+                fadeStops
+            },
+        )
 
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(if (useWideArtworkFrame) wideFadeColor else colorScheme.background)
-                .hazeSource(state = hazeState),
+                .background(wideFadeColor),
         ) {
             if (tabletBackdrop != null) {
                 AsyncImage(
@@ -176,7 +180,7 @@ internal fun TabletStreamsLayout(
                     contentDescription = null,
                     modifier = artworkModifier,
                     alignment = BiasAlignment(-0.05f, DesktopBackdropVerticalBias),
-                    contentScale = if (useWideArtworkFrame && !cropWideArtwork) ContentScale.Fit else ContentScale.Crop,
+                    contentScale = ContentScale.Crop,
                     onSuccess = { state -> dominantBackdropPainter = state.painter },
                 )
             } else {
@@ -187,31 +191,7 @@ internal fun TabletStreamsLayout(
                 )
             }
 
-            Box(
-                modifier = (if (useWideArtworkFrame) artworkModifier else Modifier.fillMaxSize())
-                    .background(
-                        if (useWideArtworkFrame) {
-                            Brush.horizontalGradient(
-                                colorStops = arrayOf(
-                                    0.00f to Color.Transparent,
-                                    0.14f to wideFadeColor.copy(alpha = opacity.subtle),
-                                    0.38f to wideFadeColor.copy(alpha = opacity.overlayLight),
-                                    0.66f to wideFadeColor.copy(alpha = opacity.overlayHeavy),
-                                    0.88f to wideFadeColor.copy(alpha = 0.98f),
-                                    1.00f to wideFadeColor,
-                                ),
-                            )
-                        } else {
-                            Brush.verticalGradient(
-                                colors = listOf(
-                                    com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.2f),
-                                    com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.4f),
-                                    com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.6f),
-                                ),
-                            )
-                        },
-                    ),
-            )
+            Box(modifier = Modifier.fillMaxSize().background(pageFade))
         }
 
         Box(
@@ -251,13 +231,7 @@ internal fun TabletStreamsLayout(
         ) {
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(8.dp))
-                    .hazeEffect(state = hazeState) {
-                        inputScale = HazeInputScale.Fixed(0.66f)
-                        blurRadius = 56.dp
-                    }
-                    .background(com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.36f)),
+                    .fillMaxSize(),
             ) {
                 Column(
                     modifier = Modifier

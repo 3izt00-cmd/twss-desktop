@@ -1,5 +1,8 @@
 package com.nuvio.app.features.home.components
 
+import com.nuvio.app.core.ui.BubbleTail
+import com.nuvio.app.core.ui.OfficePlayIcon
+import com.nuvio.app.core.ui.SpeechBubbleShape
 import androidx.compose.animation.animateContentSize
 import com.nuvio.app.controller.ControllerFocusZone
 import com.nuvio.app.controller.controllerFocusable
@@ -205,7 +208,7 @@ internal fun HomeHeroSection(
                 if (isDesktop) {
                     Modifier
                 } else {
-                    Modifier.clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+                    Modifier.clip(RoundedCornerShape(0.dp))
                 },
             ),
     ) {
@@ -705,13 +708,13 @@ private fun DefaultHomeHeroFrame(
                 Spacer(modifier = Modifier.height(14.dp))
                 Surface(
                     modifier = Modifier
-                        .nuvioFocusBorder(RoundedCornerShape(40.dp))
+                        .nuvioFocusBorder(RoundedCornerShape(6.dp))
                         .controllerFocusable(
                             id = "home_hero_view_details",
                             zone = ControllerFocusZone.Content,
                             groupKey = "home_hero",
-                            shape = RoundedCornerShape(40.dp),
-                            cornerRadius = 40.dp,
+                            shape = RoundedCornerShape(6.dp),
+                            cornerRadius = 6.dp,
                             selectLabel = stringResource(Res.string.home_view_details),
                             onSelect = { onItemClick?.invoke(currentHeroItem(items, pagerState)) },
                         )
@@ -720,7 +723,7 @@ private fun DefaultHomeHeroFrame(
                         },
                     color = MaterialTheme.colorScheme.onBackground,
                     contentColor = MaterialTheme.colorScheme.background,
-                    shape = RoundedCornerShape(40.dp),
+                    shape = RoundedCornerShape(6.dp),
                 ) {
                     Text(
                         text = stringResource(Res.string.home_view_details),
@@ -1006,7 +1009,7 @@ fun HomeHeroReservedSpace(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)),
+            .clip(RoundedCornerShape(0.dp)),
     ) {
         val layout = homeHeroLayout(
             maxWidthDp = maxWidth.value,
@@ -1183,26 +1186,28 @@ private fun DesktopHeroContentBlock(
             ) {
                 Surface(
                     modifier = Modifier
-                        .height(48.dp)
-                        .nuvioFocusBorder(RoundedCornerShape(40.dp))
+                        .height(56.dp)
+                        .nuvioFocusBorder(RoundedCornerShape(6.dp))
                         .controllerFocusable(
                             id = "home_hero_view_details",
                             zone = ControllerFocusZone.Content,
                             groupKey = "home_hero",
-                            shape = RoundedCornerShape(40.dp),
-                            cornerRadius = 40.dp,
+                            shape = RoundedCornerShape(6.dp),
+                            cornerRadius = 6.dp,
                             selectLabel = stringResource(Res.string.home_view_details),
                             onSelect = { onItemClick(item) },
                         )
                         .clickable { onItemClick(item) },
                     color = colorScheme.onBackground,
                     contentColor = colorScheme.background,
-                    shape = RoundedCornerShape(40.dp),
+                    shape = SpeechBubbleShape(BubbleTail.Bottom),
                 ) {
-                    Box(
-                        modifier = Modifier.padding(horizontal = 24.dp),
-                        contentAlignment = Alignment.Center,
+                    Row(
+                        modifier = Modifier.padding(start = 20.dp, end = 24.dp, bottom = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        OfficePlayIcon(colorScheme.background)
                         Text(
                             text = stringResource(Res.string.home_view_details),
                             style = MaterialTheme.typography.titleSmall,

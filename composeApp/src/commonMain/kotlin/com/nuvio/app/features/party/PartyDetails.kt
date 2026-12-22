@@ -342,7 +342,7 @@ private fun OpenSeatRow(onInvite: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(4.dp))
             .clickable(onClick = onInvite)
             .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),

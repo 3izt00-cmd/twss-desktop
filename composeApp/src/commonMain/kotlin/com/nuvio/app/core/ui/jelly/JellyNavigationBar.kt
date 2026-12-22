@@ -108,7 +108,7 @@ internal fun JellyNavigationBar(
                 ) {
                     Box(
                         Modifier.matchParentSize()
-                            .clip(RoundedCornerShape(50))
+                            .clip(RoundedCornerShape(8.dp))
                             .drawWithContent {
                                 drawContent()
                                 drawJellyGlow(motion.frame, accentColor.copy(alpha = accentColor.alpha * glowStrength))

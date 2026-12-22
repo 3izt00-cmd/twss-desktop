@@ -492,7 +492,7 @@ internal fun PartyTabs(
         modifier = modifier
             .fillMaxWidth()
             .height(40.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(tokens.colors.surfaceCard)
             .padding(3.dp),
     ) {

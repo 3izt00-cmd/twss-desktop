@@ -1,5 +1,6 @@
 package com.nuvio.app.features.profiles
 
+import com.nuvio.app.core.ui.OfficeSignMark
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -181,6 +182,11 @@ fun ProfileSelectionScreen(
         ) {
             Spacer(modifier = Modifier.height(if (isTabletLayout) 0.dp else 60.dp))
 
+            if (isTabletLayout && this@BoxWithConstraints.maxHeight >= 640.dp) {
+                OfficeSignMark(size = 132.dp, modifier = Modifier.graphicsLayer { alpha = titleAlpha.value })
+                Spacer(modifier = Modifier.height(24.dp))
+            }
+
             MemberBrandWordmark(
                 height = if (isTabletLayout) 42.dp else 34.dp,
                 modifier = Modifier.graphicsLayer {
@@ -295,7 +301,7 @@ fun ProfileSelectionScreen(
             Box(
                 modifier = Modifier
                     .graphicsLayer { alpha = manageAlpha.value }
-                    .clip(RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .background(
                         if (isEditMode) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
                         else Color.Transparent,
@@ -304,9 +310,9 @@ fun ProfileSelectionScreen(
                         width = 1.dp,
                         color = if (isEditMode) MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
                         else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
-                        shape = RoundedCornerShape(24.dp),
+                        shape = RoundedCornerShape(8.dp),
                     )
-                    .nuvioFocusBorder(RoundedCornerShape(24.dp))
+                    .nuvioFocusBorder(RoundedCornerShape(8.dp))
                     .clickable(enabled = interactionEnabled) { isEditMode = !isEditMode }
                     .padding(horizontal = 24.dp, vertical = 10.dp),
             ) {
@@ -405,7 +411,7 @@ private fun ProfileAvatarCard(
         }
     }
 
-    val profileShape = RoundedCornerShape(20.dp)
+    val profileShape = RoundedCornerShape(6.dp)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -443,7 +449,7 @@ private fun ProfileAvatarCard(
                 Box(
                     modifier = Modifier
                         .size(110.dp)
-                        .clip(CircleShape)
+                        .clip(RoundedCornerShape(6.dp))
                         .background(bgColor.copy(alpha = 0.2f)),
                 )
             }
@@ -451,7 +457,7 @@ private fun ProfileAvatarCard(
             Box(
                 modifier = Modifier
                     .size(100.dp)
-                    .clip(CircleShape)
+                    .clip(RoundedCornerShape(6.dp))
                     .background(
                         if (avatarItem != null) {
                             avatarItem.bgColor?.let { parseHexColor(it) } ?: avatarColor
@@ -460,7 +466,7 @@ private fun ProfileAvatarCard(
                         },
                     )
                     .then(
-                        if (avatarImageUrl == null) Modifier.border(2.dp, avatarColor.copy(alpha = 0.4f), CircleShape)
+                        if (avatarImageUrl == null) Modifier.border(2.dp, avatarColor.copy(alpha = 0.4f), RoundedCornerShape(6.dp))
                         else Modifier,
                     ),
                 contentAlignment = Alignment.Center,
@@ -469,7 +475,7 @@ private fun ProfileAvatarCard(
                     AsyncImage(
                         model = avatarImageUrl,
                         contentDescription = avatarItem?.displayName ?: profile.name,
-                        modifier = Modifier.size(100.dp).clip(CircleShape),
+                        modifier = Modifier.size(100.dp).clip(RoundedCornerShape(6.dp)),
                         contentScale = ContentScale.Crop,
                         desktopAnimation = NuvioDesktopAnimation.Always,
                     )
@@ -495,9 +501,9 @@ private fun ProfileAvatarCard(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .size(34.dp)
-                        .clip(CircleShape)
+                        .clip(RoundedCornerShape(6.dp))
                         .background(MaterialTheme.colorScheme.primary)
-                        .border(2.dp, MaterialTheme.colorScheme.background, CircleShape),
+                        .border(2.dp, MaterialTheme.colorScheme.background, RoundedCornerShape(6.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -514,9 +520,9 @@ private fun ProfileAvatarCard(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .size(30.dp)
-                        .clip(CircleShape)
+                        .clip(RoundedCornerShape(6.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .border(2.dp, MaterialTheme.colorScheme.background, CircleShape),
+                        .border(2.dp, MaterialTheme.colorScheme.background, RoundedCornerShape(6.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -566,7 +572,7 @@ private fun AddProfileCard(
     val isPressed by interactionSource.collectIsPressedAsState()
     val pressScale = if (isPressed) 0.95f else 1f
 
-    val addProfileShape = RoundedCornerShape(20.dp)
+    val addProfileShape = RoundedCornerShape(6.dp)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -595,12 +601,12 @@ private fun AddProfileCard(
             Box(
                 modifier = Modifier
                     .size(100.dp)
-                    .clip(CircleShape)
+                    .clip(RoundedCornerShape(6.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
                     .border(
                         2.dp,
                         MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
-                        CircleShape,
+                        RoundedCornerShape(6.dp),
                     ),
                 contentAlignment = Alignment.Center,
             ) {

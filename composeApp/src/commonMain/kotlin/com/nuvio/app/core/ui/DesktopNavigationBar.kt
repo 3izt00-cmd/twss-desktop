@@ -34,7 +34,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
 
 internal val DesktopNavLabelExpansion = 64.dp
-private val DesktopNavPillShape = RoundedCornerShape(50)
+private val DesktopNavPillShape = RoundedCornerShape(8.dp)
 private val DesktopNavTopSheenBrush = Brush.verticalGradient(
     listOf(
         Color.White.copy(alpha = 0.14f),

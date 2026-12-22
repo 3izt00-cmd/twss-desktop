@@ -1,5 +1,6 @@
 package com.nuvio.app.core.ui
 
+import androidx.compose.foundation.border
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -797,19 +798,22 @@ private fun NuvioShelfSectionHeader(
             horizontalArrangement = Arrangement.spacedBy(tokens.spacing.controlGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = title,
-                modifier = Modifier
-                    .weight(1f)
-                    .then(if (onTitleClick != null) {
-                        Modifier.nuvioFocusBorder(RoundedCornerShape(NuvioTokens.Radius.md))
-                            .clickable(interactionSource = null, indication = null, onClick = onTitleClick)
-                    } else Modifier),
-                style = MaterialTheme.typography.titleLarge,
-                color = tokens.colors.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Box(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    modifier = Modifier
+                        .then(if (onTitleClick != null) {
+                            Modifier.nuvioFocusBorder(RoundedCornerShape(NuvioTokens.Radius.md))
+                                .clickable(interactionSource = null, indication = null, onClick = onTitleClick)
+                        } else Modifier)
+                        .signFrame()
+                        .padding(horizontal = 16.dp, vertical = 7.dp),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = tokens.colors.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             val viewAllPlaceholderModifier = if (onViewAllClick == null) {
                 Modifier
                     .alpha(0f)
@@ -837,11 +841,12 @@ private fun NuvioViewAllPill(
     val iconSize = if (size == NuvioViewAllPillSize.Compact) NuvioTokens.Icon.sm else tokens.icons.md
     val viewAllText = stringResource(Res.string.home_view_all)
 
-    val pillShape = RoundedCornerShape(NuvioTokens.Radius.xl)
+    val pillShape = RoundedCornerShape(NuvioTokens.Radius.xs)
     Box(
         modifier = modifier
             .size(actionSize)
             .background(color = tokens.colors.surface, shape = pillShape)
+            .border(tokens.borders.thin, tokens.colors.borderDefault, pillShape)
             .then(if (onClick != null) {
                 Modifier.nuvioFocusBorder(pillShape).clickable(onClick = onClick)
             } else Modifier),

@@ -1,5 +1,11 @@
 package com.nuvio.app
 
+import androidx.compose.ui.text.font.FontWeight
+import com.nuvio.app.core.ui.BubbleTail
+import com.nuvio.app.core.ui.OfficeSignMark
+import com.nuvio.app.core.ui.SpeechBubbleShape
+import com.nuvio.app.core.ui.signEdge
+import nuvio.composeapp.generated.resources.sidebar_home
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -669,7 +675,7 @@ private fun TabletTopPillItem(
                 groupKey = "top_nav",
                 isDefaultFocus = selected,
                 shape = itemShape,
-                cornerRadius = 16.dp,
+                cornerRadius = 6.dp,
                 selectLabel = label,
                 onSelect = onClick,
             ),
@@ -747,8 +753,26 @@ internal fun DesktopHoverSidebar(
         contentColor = tokens.colors.textPrimary,
     ) {
         BoxWithConstraints(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().signEdge(),
         ) {
+            if (maxHeight >= 520.dp && !profileStackVisible) {
+                Row(
+                    modifier = Modifier.align(Alignment.BottomStart).padding(start = 7.dp, bottom = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    OfficeSignMark(size = 50.dp)
+                    AnimatedVisibility(visible = sidebarExpanded, enter = fadeIn(tween(160)), exit = fadeOut(tween(80))) {
+                        Text(
+                            text = "That’s What\nShe Said",
+                            modifier = Modifier.padding(start = 10.dp),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = tokens.colors.textPrimary,
+                            maxLines = 2,
+                            softWrap = false,
+                        )
+                    }
+                }
+            }
             val profileStackRows = profiles.size + if (profiles.size < MAX_PROFILES) 1 else 0
             val profileStackHeight = if (profileStackRows > 0) {
                 DesktopSidebarProfileStackRowHeight * profileStackRows +
@@ -788,8 +812,8 @@ internal fun DesktopHoverSidebar(
                     .controllerFocusable(
                         id = "sidebar_profile_trigger",
                         zone = ControllerFocusZone.Navigation,
-                        shape = RoundedCornerShape(12.dp),
-                        cornerRadius = 12.dp,
+                        shape = RoundedCornerShape(4.dp),
+                        cornerRadius = 4.dp,
                         selectLabel = activeProfileName,
                         onSelect = { onProfileStackVisibleChange(!profileStackVisible) },
                     ),
@@ -831,7 +855,7 @@ internal fun DesktopHoverSidebar(
                     onClick = { selectTab(AppScreenTab.Home) },
                 ) { color ->
                     Icon(
-                        imageVector = Icons.Filled.Home,
+                        painter = painterResource(Res.drawable.sidebar_home),
                         contentDescription = stringResource(Res.string.compose_nav_home),
                         modifier = Modifier.size(DesktopSidebarIconSize),
                         tint = color,
@@ -896,12 +920,12 @@ private fun DesktopSidebarProfileTrigger(
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Color.Transparent,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(6.dp),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 9.dp),
+                .padding(start = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -954,8 +978,9 @@ private fun DesktopSidebarItem(
     icon: @Composable (Color) -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    val contentColor = if (selected) tokens.colors.textPrimary else tokens.colors.textMuted
-    val iconColor = if (selected) tokens.colors.onAccent else contentColor
+    val contentColor = if (selected) tokens.colors.onAccent else tokens.colors.textMuted
+    val iconColor = contentColor
+    val bubble = remember { SpeechBubbleShape(BubbleTail.End) }
 
     Surface(
         onClick = onClick,
@@ -967,25 +992,25 @@ private fun DesktopSidebarItem(
                 id = id,
                 zone = ControllerFocusZone.Navigation,
                 isDefaultFocus = selected,
-                shape = RoundedCornerShape(16.dp),
-                cornerRadius = 16.dp,
+                shape = RoundedCornerShape(6.dp),
+                cornerRadius = 6.dp,
                 scaleOnFocus = 1.03f,
                 selectLabel = label,
                 onSelect = onClick,
             ),
-        color = Color.Transparent,
-        shape = RoundedCornerShape(16.dp),
+        color = if (selected) tokens.colors.accent else Color.Transparent,
+        shape = bubble,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 9.dp),
+                .padding(start = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
                 modifier = Modifier.size(DesktopSidebarIconSlotSize),
-                color = if (selected) tokens.colors.accent else Color.Transparent,
-                shape = RoundedCornerShape(14.dp),
+                color = Color.Transparent,
+                shape = RoundedCornerShape(4.dp),
             ) {
                 Box(
                     modifier = Modifier.fillMaxSize(),

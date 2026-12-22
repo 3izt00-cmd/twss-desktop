@@ -57,15 +57,15 @@ object NuvioTokens {
         val xxl = Space.s24
         val full = 999.dp
 
-        val card = xxl
-        val compactCard = xl
-        val sheet = xxl
-        val dialog = Space.s28
-        val button = xl
-        val chip = full
-        val poster = xl
+        val card = md
+        val compactCard = sm
+        val sheet = lg
+        val dialog = lg
+        val button = sm
+        val chip = xs
+        val poster = xs
         val avatar = full
-        val playerPanel = xxl
+        val playerPanel = lg
     }
 
     object Border {

@@ -528,7 +528,7 @@ private fun MetaEpisodeCardStyleOption(
         } else {
             MaterialTheme.colorScheme.surface
         },
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(4.dp),
     ) {
         Column(
             modifier = Modifier
@@ -614,7 +614,7 @@ private fun MetaEpisodeCardStylePreview(
 ) {
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(MaterialTheme.colorScheme.surface)
             .padding(horizontal = 12.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

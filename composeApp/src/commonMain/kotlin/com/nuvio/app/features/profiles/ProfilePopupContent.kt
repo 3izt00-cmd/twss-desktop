@@ -82,7 +82,7 @@ internal fun ProfilePopupContent(
     onPinVerified: (NuvioProfile) -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(6.dp)
     val panelAlignment = if (opensBelow) Alignment.TopCenter else Alignment.BottomCenter
     val dismissPopup by rememberUpdatedState(onDismissRequest)
     var panelBounds by remember { mutableStateOf(Rect.Zero) }

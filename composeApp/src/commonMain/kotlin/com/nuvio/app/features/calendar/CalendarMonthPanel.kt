@@ -262,7 +262,7 @@ private fun MonthGrid(
 @Composable
 private fun MonthCell(cell: CalendarMonthCell, selected: Boolean, wideArtwork: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.nuvio.colors
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(4.dp)
     val artwork = if (wideArtwork) cell.background ?: cell.poster else cell.poster ?: cell.background
     Box(
         modifier = Modifier

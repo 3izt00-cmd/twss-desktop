@@ -147,7 +147,7 @@ internal fun EpisodeShuffleSheet(
                 val watched = readyPicker?.isWatched(preview) == true
                 val hidden = blurUnwatchedEpisodes && !watched
                 Box(
-                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(16.dp))
+                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(6.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center,
                 ) {

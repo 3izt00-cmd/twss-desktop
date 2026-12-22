@@ -744,7 +744,7 @@ private fun CloudLibrarySearchField(
         onValueChange = onQueryChange,
         modifier = modifier.fillMaxWidth(),
         singleLine = true,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(4.dp),
         placeholder = { Text(stringResource(Res.string.cloud_library_search_label)) },
         leadingIcon = {
             Icon(
@@ -911,9 +911,9 @@ private fun LibraryChip(
     val colorScheme = MaterialTheme.colorScheme
     Surface(
         modifier = Modifier
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(6.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(6.dp),
         color = if (selected) colorScheme.primaryContainer else colorScheme.surfaceContainerLow,
         border = if (selected) BorderStroke(1.dp, colorScheme.primary.copy(alpha = 0.45f)) else null,
     ) {
@@ -1212,8 +1212,8 @@ private fun CloudLibrarySkeletonToolbar(
             modifier = Modifier.weight(1f),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SkeletonBlock(width = 112.dp, height = 36.dp, cornerRadius = 12.dp)
-            SkeletonBlock(width = 92.dp, height = 36.dp, cornerRadius = 12.dp)
+            SkeletonBlock(width = 112.dp, height = 36.dp, cornerRadius = 4.dp)
+            SkeletonBlock(width = 92.dp, height = 36.dp, cornerRadius = 4.dp)
         }
     }
 }
@@ -1260,7 +1260,7 @@ private fun CloudLibrarySkeletonRow(
                         cornerRadius = 6.dp,
                     )
                 }
-                SkeletonBlock(width = 48.dp, height = 48.dp, cornerRadius = 24.dp)
+                SkeletonBlock(width = 48.dp, height = 48.dp, cornerRadius = 8.dp)
             }
         }
     }

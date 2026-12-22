@@ -723,11 +723,11 @@ private fun ProgressControls(
         ) {
             Surface(
                 color = Color.Black.copy(alpha = 0.5f),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.border(
                     width = 1.dp,
                     color = Color.White.copy(alpha = 0.2f),
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(8.dp),
                 ),
             ) {
                 Row(
@@ -993,9 +993,9 @@ private fun TimePill(
 ) {
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(Color.Black.copy(alpha = 0.5f))
-            .border(1.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(12.dp))
+            .border(1.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(4.dp))
             .padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
         Text(
@@ -1019,7 +1019,7 @@ private fun PlayerActionPillButton(
 ) {
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(6.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),

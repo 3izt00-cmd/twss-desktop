@@ -410,7 +410,7 @@ private fun EntityIdentitySidebar(
                     modifier = Modifier
                         .width(184.dp)
                         .height(104.dp)
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(6.dp))
                         .background(Color.White)
                         .padding(18.dp),
                     contentAlignment = Alignment.Center,
@@ -430,17 +430,17 @@ private fun EntityIdentitySidebar(
                     Box(
                         modifier = Modifier
                             .matchParentSize()
-                            .clip(RoundedCornerShape(28.dp))
+                            .clip(RoundedCornerShape(8.dp))
                             .background(accentColor.copy(alpha = 0.14f)),
                     )
                     Box(
                         modifier = Modifier
                             .size(120.dp)
-                            .clip(RoundedCornerShape(24.dp))
+                            .clip(RoundedCornerShape(8.dp))
                             .border(
                                 width = 1.dp,
                                 color = MaterialTheme.colorScheme.outline.copy(alpha = 0.40f),
-                                shape = RoundedCornerShape(24.dp),
+                                shape = RoundedCornerShape(8.dp),
                             )
                             .background(MaterialTheme.colorScheme.surfaceVariant),
                         contentAlignment = Alignment.Center,

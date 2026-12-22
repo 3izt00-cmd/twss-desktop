@@ -35,7 +35,7 @@ internal fun DrawScope.jellyPillPath(frame: JellyFrame, count: Int): Path {
     val centerX = inset + (frame.position + 0.5f) * tabWidth
     val halfWidth = tabWidth * frame.pillScaleX / 2
     val halfHeight = itemHeight * frame.pillScaleY / 2
-    val radius = min(tabWidth, itemHeight) / 2
+    val radius = min(min(tabWidth, itemHeight) / 2, 6.dp.toPx())
     return Path().apply {
         addRoundRect(
             RoundRect(

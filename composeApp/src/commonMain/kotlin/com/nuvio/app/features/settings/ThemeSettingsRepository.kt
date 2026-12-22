@@ -41,7 +41,7 @@ object ThemeSettingsRepository {
     private val _selectedAppLanguage = MutableStateFlow(AppLanguage.DEVICE)
     val selectedAppLanguage: StateFlow<AppLanguage> = _selectedAppLanguage.asStateFlow()
 
-    private val _navBarStyle = MutableStateFlow(NavBarStyle.ADAPTIVE)
+    private val _navBarStyle = MutableStateFlow(NavBarStyle.EXPANDED)
     val navBarStyle: StateFlow<NavBarStyle> = _navBarStyle.asStateFlow()
 
     private val _navBarGlowEnabled = MutableStateFlow(true)
@@ -73,7 +73,7 @@ object ThemeSettingsRepository {
         NativeTabBridge.publishLiquidGlassEnabled(false)
         _selectedAppLanguage.value = AppLanguage.DEVICE
         _navBarGlowEnabled.value = true
-        _navBarStyle.value = NavBarStyle.ADAPTIVE
+        _navBarStyle.value = NavBarStyle.EXPANDED
     }
 
     fun applyProfileTheme(profileId: Int) {

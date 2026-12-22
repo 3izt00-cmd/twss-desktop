@@ -112,8 +112,8 @@ private fun ProductionChip(
 ) {
     Box(
         modifier = Modifier
-            .nuvioFocusBorder(RoundedCornerShape(12.dp))
-            .clip(RoundedCornerShape(12.dp))
+            .nuvioFocusBorder(RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(color = ProductionChipBackground)
             .then(
                 if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier

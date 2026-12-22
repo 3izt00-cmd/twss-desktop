@@ -174,7 +174,7 @@ private fun FilterChip(
         animationSpec = tween(durationMillis = 180),
         label = "filter_chip_content",
     )
-    val chipShape = RoundedCornerShape(16.dp)
+    val chipShape = RoundedCornerShape(6.dp)
     Box(
         modifier = Modifier
             .graphicsLayer {
@@ -185,7 +185,7 @@ private fun FilterChip(
             .clip(chipShape)
             .nuvioFocusBorder(chipShape)
             .background(containerColor)
-            .nuvioFocusBorder(RoundedCornerShape(16.dp))
+            .nuvioFocusBorder(RoundedCornerShape(6.dp))
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,

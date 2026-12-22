@@ -252,7 +252,7 @@ internal fun TabletStreamsLayout(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .hazeEffect(state = hazeState) {
                         inputScale = HazeInputScale.Fixed(0.66f)
                         blurRadius = 56.dp
@@ -430,7 +430,7 @@ private fun LegacyTabletStreamsLayout(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(RoundedCornerShape(24.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .hazeEffect(state = hazeState) {
                             inputScale = HazeInputScale.Fixed(0.66f)
                             blurRadius = 56.dp

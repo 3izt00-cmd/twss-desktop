@@ -194,7 +194,7 @@ private fun CommentCard(
                 .width(cardWidth)
                 .height(cardHeight)
                 .clickable(onClick = onClick),
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(6.dp),
             color = if (isAmoled) Color(0xFF121212) else colorScheme.surfaceVariant.copy(alpha = 0.5f),
             tonalElevation = 1.dp,
         ) {
@@ -280,7 +280,7 @@ private fun LoadingCommentCard() {
 
         Surface(
             modifier = Modifier.width(cardWidth).height(cardHeight),
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(6.dp),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             Column(

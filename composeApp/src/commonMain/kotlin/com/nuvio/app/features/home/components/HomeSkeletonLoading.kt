@@ -64,7 +64,7 @@ fun HomeSkeletonHero(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)),
+            .clip(RoundedCornerShape(0.dp)),
     ) {
         val layout = homeHeroLayout(
             maxWidthDp = maxWidth.value,
@@ -153,7 +153,7 @@ fun HomeSkeletonHero(
                     SkeletonBlock(
                         width = 160.dp,
                         height = 48.dp,
-                        cornerRadius = 40.dp,
+                        cornerRadius = 6.dp,
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                 } else {

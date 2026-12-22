@@ -250,7 +250,7 @@ private fun <T> OptionGroup(
                     } else {
                         MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
                     },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(4.dp),
                 ) {
                     Row(
                         modifier = Modifier

@@ -1,5 +1,7 @@
 package com.nuvio.app.features.settings
 
+import com.nuvio.app.core.ui.BubbleTail
+import com.nuvio.app.core.ui.SpeechBubbleShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -95,8 +97,8 @@ private fun SettingsCard(
         color = tokens.colors.surface,
         shape = tokens.shapes.card,
         border = BorderStroke(
-            tokens.borders.hairline,
-            tokens.colors.borderSubtle,
+            tokens.borders.thin,
+            tokens.colors.borderStrong,
         ),
     ) {
         Column(content = content)
@@ -127,8 +129,8 @@ internal fun Modifier.settingsCardSegment(
     val gap = LocalNuvioListItemSpacing.current ?: tokens.spacing.listGap
     val radius = NuvioTokens.Radius.card
     val surfaceColor = tokens.colors.surface
-    val borderColor = tokens.colors.borderSubtle
-    val borderWidth = tokens.borders.hairline
+    val borderColor = tokens.colors.borderStrong
+    val borderWidth = tokens.borders.thin
     val roundTop = isFirst || isLifted
     val roundBottom = isLast || isLifted
     val shape = RoundedCornerShape(
@@ -237,11 +239,11 @@ internal fun SettingsSidebarItem(
 ) {
     val tokens = MaterialTheme.nuvio
     val primary = tokens.colors.accent
-    val background = if (selected) primary.copy(alpha = tokens.opacity.hover) else Color.Transparent
-    val iconChip = if (selected) primary.copy(alpha = tokens.opacity.selected) else Color.Transparent
-    val contentColor = if (selected) tokens.colors.textPrimary else tokens.colors.textMuted
+    val background = if (selected) primary else Color.Transparent
+    val iconChip = Color.Transparent
+    val contentColor = if (selected) tokens.colors.onAccent else tokens.colors.textMuted
 
-    val sidebarItemShape = RoundedCornerShape(NuvioTokens.Space.s10)
+    val sidebarItemShape = SpeechBubbleShape(BubbleTail.End)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -265,7 +267,7 @@ internal fun SettingsSidebarItem(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = if (selected) primary else contentColor,
+                    tint = contentColor,
                 )
             }
         }

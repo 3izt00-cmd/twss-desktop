@@ -12,7 +12,7 @@ import kotlin.math.roundToInt
 
 internal const val DefaultPosterCardWidthDp = 126
 internal const val DefaultPosterCardHeightDp = 189
-internal const val DefaultPosterCardCornerRadiusDp = 12
+internal const val DefaultPosterCardCornerRadiusDp = 4
 private val DefaultHomeBackgroundMode = MetaScreenBackgroundMode.Normal
 internal const val DefaultHoverPreviewOpenDelayMillis = 2_000
 internal const val MinHoverPreviewOpenDelayMillis = 500

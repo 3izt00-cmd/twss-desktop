@@ -914,8 +914,8 @@ private fun LibraryChip(
             .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(10.dp),
-        color = if (selected) colorScheme.primaryContainer else colorScheme.surfaceContainerLow,
-        border = if (selected) BorderStroke(1.dp, colorScheme.primary.copy(alpha = 0.45f)) else null,
+        color = if (selected) colorScheme.surfaceVariant else Color.Transparent,
+        border = null,
     ) {
         Text(
             text = label,
@@ -925,7 +925,7 @@ private fun LibraryChip(
             style = MaterialTheme.typography.labelMedium,
             color = when {
                 error -> colorScheme.error
-                selected -> colorScheme.onPrimaryContainer
+                selected -> colorScheme.primary
                 else -> colorScheme.onSurfaceVariant
             },
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,

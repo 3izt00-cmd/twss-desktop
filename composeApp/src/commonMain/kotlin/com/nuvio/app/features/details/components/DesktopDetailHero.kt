@@ -247,11 +247,13 @@ fun DesktopDetailBackdrop(
                             1.00f to sideGradientColor,
                         ),
                     )
-                    val words = listOf(sideGradientColor.copy(alpha = 0.92f * gradientIntensity), sideGradientColor.copy(alpha = 0f))
+                    val words = listOf(sideGradientColor, sideGradientColor.copy(alpha = 0f))
+                    // Starts solid exactly where the picture starts, so its edge never shows.
+                    val gap = size.width - backdropWidth.toPx()
                     val side = if (layoutDirection == LayoutDirection.Rtl) {
-                        Brush.horizontalGradient(words, startX = size.width, endX = size.width * 0.3f)
+                        Brush.horizontalGradient(words, startX = size.width - gap, endX = size.width * 0.3f)
                     } else {
-                        Brush.horizontalGradient(words, startX = 0f, endX = size.width * 0.7f)
+                        Brush.horizontalGradient(words, startX = gap, endX = size.width * 0.7f)
                     }
                     onDrawBehind {
                         drawRect(side)

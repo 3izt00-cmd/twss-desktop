@@ -68,7 +68,7 @@ enum class MetaScreenBackgroundMode {
             DominantColor -> "dominant_color"
         }
 
-        val Default: MetaScreenBackgroundMode = DominantColor
+        val Default: MetaScreenBackgroundMode = Normal
 
         fun fromLegacyCinematic(enabled: Boolean): MetaScreenBackgroundMode =
             if (enabled) Cinematic else Default

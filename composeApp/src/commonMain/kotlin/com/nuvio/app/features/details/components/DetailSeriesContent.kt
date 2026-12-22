@@ -409,7 +409,7 @@ private fun SeriesSeasonSelector(
                     fontSize = sizing.seasonHeaderSize,
                     fontWeight = FontWeight.SemiBold,
                 ),
-                color = MaterialTheme.colorScheme.onBackground,
+                color = MaterialTheme.colorScheme.primary,
             )
             if (hasSeasonPosters) {
                 SeasonViewModeToggle(

@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
+import com.nuvio.app.core.ui.SignCorner
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -169,16 +169,16 @@ private fun CastItem(
             modifier = Modifier
                 .then(avatarSharedElementModifier)
                 .size(sizing.avatarSize)
-                .clip(CircleShape)
+                .clip(SignCorner)
                 .background(
                     color = MaterialTheme.colorScheme.surfaceVariant,
-                    shape = CircleShape,
+                    shape = SignCorner,
                 )
                 .nuvioCardDepth(
-                    shape = CircleShape,
+                    shape = SignCorner,
                     surface = NuvioCardDepthSurface.Cast,
                 )
-                .nuvioFocusBorder(CircleShape, focused),
+                .nuvioFocusBorder(SignCorner, focused),
             contentAlignment = Alignment.Center,
         ) {
             if (person.photo != null) {

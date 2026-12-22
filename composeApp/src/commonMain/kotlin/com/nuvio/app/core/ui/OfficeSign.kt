@@ -1,5 +1,12 @@
 package com.nuvio.app.core.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.SwitchColors
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,7 +41,7 @@ import kotlin.math.min
 // The parts of the "That's What She Said" door sign that the interface is built from:
 // the double frame, the speech bubble and the two figures.
 
-internal enum class BubbleTail { End, Bottom }
+internal enum class BubbleTail { End, Bottom, BottomCenter }
 
 /** A speech bubble that keeps its tail inside the given size. */
 internal class SpeechBubbleShape(
@@ -47,7 +54,7 @@ internal class SpeechBubbleShape(
         val radiusPx = with(density) { radius.toPx() }
         val rtl = layoutDirection == LayoutDirection.Rtl
         val body = when (side) {
-            BubbleTail.Bottom -> Rect(0f, 0f, size.width, size.height - tailPx)
+            BubbleTail.Bottom, BubbleTail.BottomCenter -> Rect(0f, 0f, size.width, size.height - tailPx)
             BubbleTail.End -> if (rtl) Rect(tailPx, 0f, size.width, size.height) else Rect(0f, 0f, size.width - tailPx, size.height)
         }
         val tailPath = Path().apply {
@@ -57,6 +64,11 @@ internal class SpeechBubbleShape(
                 moveTo(near, body.bottom - 1f)
                 lineTo(near, size.height)
                 lineTo(far, body.bottom - 1f)
+            } else if (side == BubbleTail.BottomCenter) {
+                val center = size.width / 2
+                moveTo(center - tailPx, body.bottom - 1f)
+                lineTo(center, size.height)
+                lineTo(center + tailPx, body.bottom - 1f)
             } else {
                 val middle = size.height / 2
                 val base = if (rtl) body.left + 1f else body.right - 1f
@@ -70,6 +82,9 @@ internal class SpeechBubbleShape(
         return Outline.Generic(Path.combine(PathOperation.Union, bodyPath, tailPath))
     }
 }
+
+/** Squared corners for photos, badges and round-by-default buttons. */
+internal val SignCorner = RoundedCornerShape(5.dp)
 
 /** The double line around a door sign, on its own dark ground. */
 @Composable
@@ -140,6 +155,70 @@ internal fun OfficeSignMark(size: Dp, modifier: Modifier = Modifier) {
     Box(modifier.size(size).signFrame(radius = size / 9)) {
         OfficeFigures(Modifier.fillMaxSize().padding(size / 6))
     }
+}
+
+/** An on/off door slider: the plate moves across and shows the play mark when it is on. */
+@Composable
+internal fun OfficeSwitch(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    @Suppress("UNUSED_PARAMETER") colors: SwitchColors? = null,
+) {
+    val tokens = MaterialTheme.nuvio
+    val line = tokens.colors.accent
+    val ground = tokens.colors.background
+    val position by animateFloatAsState(if (checked) 1f else 0f, label = "office_switch")
+    Spacer(
+        modifier
+            .size(width = 54.dp, height = 30.dp)
+            .alpha(if (enabled) 1f else 0.4f)
+            .nuvioFocusBorder(SignCorner)
+            .then(
+                if (onCheckedChange != null) {
+                    Modifier.toggleable(
+                        value = checked,
+                        enabled = enabled,
+                        role = Role.Switch,
+                        onValueChange = onCheckedChange,
+                    )
+                } else {
+                    Modifier
+                },
+            )
+            .drawBehind {
+                val stroke = 2.dp.toPx()
+                val corner = CornerRadius(5.dp.toPx())
+                val fraction = if (layoutDirection == LayoutDirection.Rtl) 1f - position else position
+                drawRoundRect(if (checked) line else ground, cornerRadius = corner)
+                drawRoundRect(
+                    color = line.copy(alpha = if (checked) 1f else 0.6f),
+                    topLeft = Offset(stroke / 2, stroke / 2),
+                    size = Size(size.width - stroke, size.height - stroke),
+                    cornerRadius = corner,
+                    style = Stroke(stroke),
+                )
+                val gap = 5.dp.toPx()
+                val plate = size.height - gap * 2
+                val left = gap + (size.width - gap * 2 - plate) * fraction
+                drawRoundRect(
+                    color = if (checked) ground else line.copy(alpha = 0.6f),
+                    topLeft = Offset(left, gap),
+                    size = Size(plate, plate),
+                    cornerRadius = CornerRadius(3.dp.toPx()),
+                )
+                if (checked) {
+                    val mark = Path().apply {
+                        moveTo(left + plate * 0.34f, gap + plate * 0.24f)
+                        lineTo(left + plate * 0.34f, gap + plate * 0.76f)
+                        lineTo(left + plate * 0.78f, gap + plate * 0.5f)
+                        close()
+                    }
+                    drawPath(mark, line)
+                }
+            },
+    )
 }
 
 @Composable

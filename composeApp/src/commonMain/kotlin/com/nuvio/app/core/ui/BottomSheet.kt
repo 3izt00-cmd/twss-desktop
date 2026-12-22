@@ -46,7 +46,7 @@ import kotlinx.coroutines.delay
 
 private var bottomSheetActionFocusCounter = 0
 
-private val SheetShape = RoundedCornerShape(NuvioTokens.Space.s28)
+private val SheetShape = RoundedCornerShape(NuvioTokens.Radius.md)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -125,7 +125,7 @@ fun NuvioModalBottomSheet(
                         .padding(NuvioTokens.Space.s10)
                         .clip(SheetShape)
                         .background(containerColor)
-                        .border(tokens.borders.thin, SurfaceEdge, SheetShape),
+                        .border(NuvioTokens.Border.medium, tokens.colors.accent, SheetShape),
                 ) {
                     if (showDragHandle) {
                         NuvioBottomSheetDragHandle(Modifier.align(Alignment.CenterHorizontally))

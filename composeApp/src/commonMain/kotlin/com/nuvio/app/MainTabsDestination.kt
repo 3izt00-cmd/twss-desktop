@@ -1,5 +1,6 @@
 package com.nuvio.app
 
+import com.nuvio.app.core.ui.DesktopNavigationBarHeight
 import nuvio.composeapp.generated.resources.sidebar_home
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -104,7 +105,7 @@ internal fun MainTabsDestination(
         val topChromePadding = if (useFloatingTopBar || useDesktopTopBar) {
             val statusBarPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
             if (useDesktopTopBar) {
-                statusBarPadding + 48.dp + 64.dp
+                statusBarPadding + DesktopNavigationBarHeight + 24.dp
             } else {
                 max(statusBarPadding + 24.dp, 48.dp) + 64.dp
             }
@@ -301,8 +302,7 @@ internal fun MainTabsDestination(
                         items = floatingNavigationItems,
                         modifier = Modifier.align(Alignment.TopCenter),
                         contentPadding = PaddingValues(
-                            top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 10.dp,
-                            bottom = 8.dp,
+                            top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding(),
                         ),
                         scrollState = navBarScrollState,
                         hazeState = navBarHazeState,

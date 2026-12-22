@@ -1,5 +1,19 @@
 package com.nuvio.app.core.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import com.nuvio.app.controller.ControllerFocusZone
+import com.nuvio.app.controller.controllerFocusable
+import org.jetbrains.compose.resources.painterResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -33,15 +47,8 @@ import com.nuvio.app.features.settings.NavBarStyle
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
 
-internal val DesktopNavLabelExpansion = 64.dp
-private val DesktopNavPillShape = RoundedCornerShape(8.dp)
-private val DesktopNavTopSheenBrush = Brush.verticalGradient(
-    listOf(
-        Color.White.copy(alpha = 0.14f),
-        Color.White.copy(alpha = 0.03f),
-        Color.Transparent,
-    ),
-)
+/** Height of the sign that runs across the top of the window. */
+internal val DesktopNavigationBarHeight = 76.dp
 
 @Composable
 internal fun DesktopNavigationBar(
@@ -57,82 +64,116 @@ internal fun DesktopNavigationBar(
     glowEnabled: Boolean = true,
 ) {
     if (items.isEmpty()) return
-    val interactionSource = remember { MutableInteractionSource() }
-    val isHovered by interactionSource.collectIsHoveredAsState()
-    val isHomeSelected = items.first().selected
-    val isSettingsSelected = items.last().selected
-    val scrollThreshold = if (isSettingsSelected) 70f else 35f
-    val isScrolledAwayFromTop by remember(scrollState, scrollThreshold) {
-        derivedStateOf { (scrollState?.totalScrollOffset ?: 0f) > scrollThreshold }
-    }
-    val isFrosted = isHovered || profileSwitcherOpen ||
-        ((isHomeSelected || isSettingsSelected) && isScrolledAwayFromTop)
-    val labelFraction by animateFloatAsState(
-        targetValue = desktopNavigationLabelFraction(navBarStyle, isHomeSelected, isHeroEnabled, isHovered, profileSwitcherOpen, isScrolledAwayFromTop),
-        animationSpec = tween(320, easing = FastOutSlowInEasing),
-        label = "desktop_nav_labels",
-    )
-    val surfaceColorState = animateColorAsState(
-        targetValue = if (isFrosted) Color(0xFF1C1C1E).copy(alpha = 0.30f) else Color(0xFF0F0F11).copy(alpha = 0.20f),
-        animationSpec = tween(320, easing = FastOutSlowInEasing),
-        label = "desktop_nav_surface",
-    )
-    val sheenAlphaState = animateFloatAsState(
-        targetValue = if (isFrosted) 1f else 0f,
-        animationSpec = tween(320, easing = FastOutSlowInEasing),
-        label = "desktop_nav_sheen",
-    )
-    val glowStrength by animateFloatAsState(
-        targetValue = if (glowEnabled) 1f else 0f,
-        animationSpec = tween(420, easing = NuvioTokens.Motion.standard),
-        label = "desktop_nav_glow",
-    )
+    val tokens = MaterialTheme.nuvio
     BoxWithConstraints(
-        modifier = modifier.fillMaxWidth().nuvioTrackTopBarFocus().padding(contentPadding).padding(horizontal = 16.dp),
-        contentAlignment = Alignment.TopCenter,
+        modifier = modifier
+            .fillMaxWidth()
+            .nuvioTrackTopBarFocus()
+            .background(tokens.colors.background)
+            .padding(contentPadding)
+            .height(DesktopNavigationBarHeight)
+            .signRule(),
     ) {
-        val viewportWidth = windowWidth ?: maxWidth
-        val iconSize = when {
-            viewportWidth < 800.dp -> 26.dp
-            viewportWidth > 1600.dp -> 30.dp
-            else -> 28.dp
+        val showBrand = maxWidth >= 980.dp
+        val showLabels = maxWidth >= 640.dp
+        Box(Modifier.matchParentSize().nuvioConsumePointerEvents())
+        if (showBrand) {
+            Row(
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 24.dp, bottom = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OfficeSignMark(size = 52.dp)
+                Text(
+                    text = "That\u2019s What\nShe Said",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = tokens.colors.textPrimary,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
         }
-        val trackWidth = ((iconSize + 20.dp + DesktopNavLabelExpansion * labelFraction) * items.size + 8.dp).coerceAtMost(maxWidth)
-        JellyNavigationBar(
-            items = items,
-            labelFraction = labelFraction,
-            glowStrength = glowStrength,
-            horizontalLabels = true,
-            iconSize = iconSize,
-            modifier = Modifier.width(trackWidth).height(iconSize + 20.dp).hoverable(interactionSource),
-            focusIdForIndex = { index ->
-                "top_nav_" + when (index) {
-                    0 -> "home"
-                    1 -> "search"
-                    2 -> "library"
-                    3 -> "settings"
-                    else -> "item_$index"
-                }
-            },
+        Row(
+            modifier = Modifier.align(Alignment.Center).padding(bottom = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .clip(DesktopNavPillShape)
-                    .then(
-                        if (isFrosted && hazeState != null) {
-                            Modifier.hazeEffect(state = hazeState) { blurRadius = 14.dp }
-                        } else {
-                            Modifier
-                        },
-                    )
-                    .drawBehind {
-                        drawRect(surfaceColorState.value)
-                        val sheen = sheenAlphaState.value
-                        if (sheen > 0.005f) {
-                            drawRect(brush = DesktopNavTopSheenBrush, alpha = sheen)
-                        }
+            items.forEachIndexed { index, item ->
+                OfficeTab(
+                    item = item,
+                    showLabel = showLabels,
+                    focusId = "top_nav_" + when (index) {
+                        0 -> "home"
+                        1 -> "search"
+                        2 -> "library"
+                        3 -> "settings"
+                        else -> "item_$index"
                     },
+                )
+            }
+        }
+        Row(
+            modifier = Modifier.align(Alignment.CenterEnd).padding(end = 24.dp, bottom = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (items.first().selected) {
+                FullscreenActionButton(
+                    buttonSize = 40.dp,
+                    iconSize = 22.dp,
+                    contentColor = tokens.colors.textPrimary,
+                )
+            }
+            items.last().let { item -> item.content?.invoke(item.onClick) }
+        }
+    }
+}
+
+@Composable
+private fun OfficeTab(
+    item: FloatingNavigationItem,
+    showLabel: Boolean,
+    focusId: String,
+) {
+    val tokens = MaterialTheme.nuvio
+    val color = if (item.selected) tokens.colors.onAccent else tokens.colors.textSecondary
+    Row(
+        modifier = Modifier
+            .height(54.dp)
+            .controllerFocusable(
+                id = focusId,
+                zone = ControllerFocusZone.Navigation,
+                groupKey = "top_nav",
+                shape = SignCorner,
+                cornerRadius = 5.dp,
+                selectLabel = item.label,
+                onSelect = item.onClick,
+            )
+            .then(
+                if (item.selected) {
+                    Modifier.background(tokens.colors.accent, SpeechBubbleShape(BubbleTail.BottomCenter))
+                } else {
+                    Modifier
+                },
+            )
+            .nuvioFocusBorder(SignCorner)
+            .selectable(selected = item.selected, role = Role.Tab, onClick = item.onClick)
+            .padding(start = 18.dp, end = 18.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val drawable = item.drawable
+        if (drawable != null) {
+            Icon(painterResource(drawable), contentDescription = item.label, tint = color, modifier = Modifier.size(20.dp))
+        } else {
+            Icon(item.icon ?: Icons.Filled.Settings, contentDescription = item.label, tint = color, modifier = Modifier.size(20.dp))
+        }
+        if (showLabel) {
+            Text(
+                text = item.label,
+                style = MaterialTheme.typography.titleMedium,
+                color = color,
+                fontWeight = if (item.selected) FontWeight.Bold else FontWeight.Medium,
+                maxLines = 1,
             )
         }
     }

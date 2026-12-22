@@ -1,5 +1,8 @@
 package com.nuvio.app.features.home.components
 
+import androidx.compose.foundation.border
+import com.nuvio.app.core.ui.DesktopNavigationBarHeight
+import com.nuvio.app.core.ui.signFrame
 import com.nuvio.app.core.ui.BubbleTail
 import com.nuvio.app.core.ui.OfficePlayIcon
 import com.nuvio.app.core.ui.SpeechBubbleShape
@@ -35,7 +38,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.foundation.shape.CircleShape
+import com.nuvio.app.core.ui.SignCorner
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
@@ -478,7 +481,7 @@ private fun HomeHeroTrailerMuteButton(
     Surface(
         onClick = onToggle,
         modifier = modifier.size(48.dp),
-        shape = CircleShape,
+        shape = SignCorner,
         color = colorScheme.surfaceVariant.copy(alpha = 0.82f),
         contentColor = colorScheme.onSurface,
     ) {
@@ -762,161 +765,91 @@ private fun DesktopHomeHeroFrame(
     onItemClick: ((MetaPreview) -> Unit)?,
     onTrailerActiveChange: (Boolean) -> Unit,
 ) {
-    val colorScheme = MaterialTheme.colorScheme
-    val space = NuvioTokens.Space
-    val backgroundColor = { backdrop?.color?.value ?: colorScheme.background }
-    val cinematic = backdrop?.cinematic == true
+    val line = MaterialTheme.colorScheme.onBackground
     var heroTrailerMuted by rememberSaveable { mutableStateOf(true) }
     var heroTrailerPlaying by remember { mutableStateOf(false) }
-    val bottomFade = Modifier.heroGradient(backgroundColor) { color ->
-        Brush.verticalGradient(
-            colors = listOf(
-                color.copy(alpha = 0f),
-                color,
-            ),
-        )
-    }
 
+    // The banner is a door sign: the title's file on one side, its picture on the other.
     Box(
         modifier = Modifier
-            .fillMaxSize()
-            .nuvioHorizontalScrollBleed(PaddingValues(start = verticalBarWidth()))
-            .wrapContentHeight(align = Alignment.Top, unbounded = true)
-            .heroStretchHeight(layout.backdropHeight, stretchPx)
-            .clipToBounds(),
+            .fillMaxWidth()
+            .height(layout.heroHeight)
+            .statusBarsPadding()
+            .padding(
+                start = contentHorizontalPadding,
+                end = contentHorizontalPadding,
+                top = DesktopNavigationBarHeight + 24.dp,
+                bottom = 24.dp,
+            )
+            .signFrame(radius = 8.dp)
+            .padding(9.dp),
     ) {
-        fun scrollFade(): Float {
-            if (layout.backdropHeight <= layout.heroHeight) return 0f
-            return heroScrollFade(heroScrollOffsetPx(listState, heroHeightPx), heroHeightPx)
-        }
-
-        val artworkFade = if (cinematic) {
-            Modifier.featherArtwork(opacity = { 1f - scrollFade() })
-        } else {
-            Modifier
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(artworkFade)
-                .drawBehind { drawRect(backgroundColor()) }
-                .desktopHeroGradients(backgroundColor, layout.topFadeHeight),
-        ) {
-            HeroBackgroundLayers(
-                items = items,
-                pagerState = pagerState,
-                listState = listState,
-                layout = layout,
-                heroWidthPx = heroWidthPx,
-                heroHeightPx = heroHeightPx,
-                stretchPx = stretchPx,
-                includePagerNeighbors = includePagerNeighbors,
-                desktopFrame = true,
-                backdrop = backdrop,
-            )
-
-            HomeHeroTrailerLayer(
-                items = items,
-                pagerState = pagerState,
-                listState = listState,
-                heroHeightPx = heroHeightPx,
-                muted = heroTrailerMuted,
-                onActiveChange = onTrailerActiveChange,
-                onPlayingChange = { heroTrailerPlaying = it },
-            )
-        }
-
-        if (!cinematic) {
-            Box(
+        Row(modifier = Modifier.fillMaxSize()) {
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(layout.bottomFadeHeight)
-                    .align(Alignment.BottomCenter)
-                    .then(bottomFade),
-            )
-            if (layout.backdropHeight > layout.heroHeight) {
+                    .weight(0.4f)
+                    .fillMaxHeight()
+                    .clipToBounds()
+                    .padding(start = 28.dp, end = 28.dp, top = 20.dp, bottom = 20.dp),
+            ) {
                 Box(
-                    modifier = Modifier.fillMaxSize().drawBehind {
-                        drawRect(backgroundColor(), alpha = scrollFade())
-                    },
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    HeroDesktopContentLayers(
+                        items = items,
+                        pagerState = pagerState,
+                        layout = layout,
+                        heroWidthPx = heroWidthPx * 0.4f,
+                        showImdbRating = showImdbRating,
+                        showMdbListRatings = showMdbListRatings,
+                        onItemClick = onItemClick,
+                        includePagerNeighbors = includePagerNeighbors,
+                    )
+                }
+                HeroPageIndicatorRow(
+                    itemCount = items.size,
+                    pagerState = pagerState,
+                    coroutineScope = coroutineScope,
+                    modifier = Modifier.padding(top = 16.dp),
                 )
             }
-        }
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .widthIn(max = layout.contentContainerMaxWidth)
-                .fillMaxWidth()
-                .heroStretchHeight(layout.heroHeight, stretchPx)
-                .clipToBounds(),
-        ) {
+            Spacer(modifier = Modifier.width(2.dp).fillMaxHeight().background(line))
             Box(
                 modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(
-                        start = contentHorizontalPadding,
-                        end = space.s32,
-                        bottom = layout.contentVerticalPadding,
-                    )
-                    .fillMaxWidth(layout.contentWidthFraction)
-                    .widthIn(max = layout.contentMaxWidth),
-                contentAlignment = Alignment.BottomStart,
+                    .weight(0.6f)
+                    .fillMaxHeight()
+                    .clipToBounds(),
             ) {
-                HeroDesktopContentLayers(
+                HeroBackgroundLayers(
                     items = items,
                     pagerState = pagerState,
+                    listState = null,
                     layout = layout,
-                    heroWidthPx = heroWidthPx,
-                    showImdbRating = showImdbRating,
-                    showMdbListRatings = showMdbListRatings,
-                    onItemClick = onItemClick,
+                    heroWidthPx = heroWidthPx * 0.6f,
+                    heroHeightPx = heroHeightPx,
+                    stretchPx = { 0f },
                     includePagerNeighbors = includePagerNeighbors,
+                    desktopFrame = true,
+                    backdrop = backdrop,
                 )
-            }
-
-            if (heroTrailerPlaying) {
-                HomeHeroTrailerMuteButton(
+                HomeHeroTrailerLayer(
+                    items = items,
+                    pagerState = pagerState,
+                    listState = listState,
+                    heroHeightPx = heroHeightPx,
                     muted = heroTrailerMuted,
-                    onToggle = { heroTrailerMuted = !heroTrailerMuted },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .statusBarsPadding()
-                        .padding(
-                            top = space.s32,
-                            end = contentHorizontalPadding +
-                                if (isFullscreenActionSupported) 48.dp + space.s12 else 0.dp,
-                        ),
+                    onActiveChange = onTrailerActiveChange,
+                    onPlayingChange = { heroTrailerPlaying = it },
                 )
+                if (heroTrailerPlaying) {
+                    HomeHeroTrailerMuteButton(
+                        muted = heroTrailerMuted,
+                        onToggle = { heroTrailerMuted = !heroTrailerMuted },
+                        modifier = Modifier.align(Alignment.TopEnd).padding(16.dp),
+                    )
+                }
             }
-
-            if (isFullscreenActionSupported) {
-                FullscreenActionButton(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .statusBarsPadding()
-                        .padding(
-                            top = space.s32,
-                            end = contentHorizontalPadding,
-                        ),
-                    buttonSize = 48.dp,
-                    iconSize = 24.dp,
-                    containerColor = colorScheme.surfaceVariant.copy(alpha = 0.82f),
-                    contentColor = colorScheme.onSurface,
-                )
-            }
-
-            HeroPageIndicatorRow(
-                itemCount = items.size,
-                pagerState = pagerState,
-                coroutineScope = coroutineScope,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(
-                        end = contentHorizontalPadding,
-                        bottom = space.s40,
-                    ),
-            )
         }
     }
 }
@@ -944,22 +877,28 @@ private fun HeroPageIndicatorRow(
         repeat(itemCount) { index ->
             val page = heroPageForItem(pagerState.currentPage, index, itemCount)
             val activeFraction = heroPageVisibility(pagerState, page)
+            val line = MaterialTheme.colorScheme.onBackground
+            val active = activeFraction > 0.5f
             Box(
                 modifier = Modifier
-                    .nuvioFocusBorder(CircleShape, borderWidth = 2.dp)
+                    .nuvioFocusBorder(SignCorner, borderWidth = 2.dp)
+                    .clip(SignCorner)
                     .clickable {
                         coroutineScope.launch {
                             pagerState.animateScrollToPage(heroPageForItem(pagerState.currentPage, index, itemCount))
                         }
                     }
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.onBackground)
-                    .graphicsLayer {
-                        alpha = 0.35f + (0.57f * activeFraction)
-                    }
-                    .width(8.dp + (24.dp * activeFraction))
-                    .height(8.dp),
-            )
+                    .background(if (active) line else Color.Transparent)
+                    .border(1.dp, line.copy(alpha = 0.75f), SignCorner)
+                    .size(26.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = (index + 1).toString(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (active) MaterialTheme.colorScheme.background else line,
+                )
+            }
         }
     }
 }
@@ -1173,7 +1112,7 @@ private fun DesktopHeroContentBlock(
                     letterSpacing = NuvioTokens.LetterSpacing.none,
                 ),
                 color = colorScheme.onSurface,
-                maxLines = 4,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -1256,10 +1195,9 @@ internal fun homeHeroLayout(
         return HomeHeroLayout(
             isTablet = true,
             heroHeight = heroHeight,
-            backdropHeight = maxOf(heroHeight, viewportHeightDp?.dp ?: heroHeight),
             contentMaxWidth = 760.dp,
             contentContainerMaxWidth = maxWidthDp.dp,
-            contentWidthFraction = 0.58f,
+            contentWidthFraction = 1f,
             contentHorizontalPadding = lerp(
                 start = standardHorizontalPadding,
                 stop = DESKTOP_HERO_ULTRAWIDE_HORIZONTAL_PADDING_DP,

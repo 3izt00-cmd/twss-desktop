@@ -64,7 +64,7 @@ object NuvioTokens {
         val button = sm
         val chip = xs
         val poster = xs
-        val avatar = full
+        val avatar = xs
         val playerPanel = lg
     }
 

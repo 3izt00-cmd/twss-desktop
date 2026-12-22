@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.shape.CircleShape
+import com.nuvio.app.core.ui.SignCorner
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -108,7 +108,7 @@ private fun BoxScope.ShelfArrow(state: LazyListState, forward: Boolean, onPage: 
                 orientation = Orientation.Horizontal,
                 reverseDirection = LocalLayoutDirection.current == LayoutDirection.Ltr,
             )
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.94f), CircleShape),
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.94f), SignCorner),
         tint = MaterialTheme.colorScheme.onSurface,
         onClick = { onPage(forward) },
     )

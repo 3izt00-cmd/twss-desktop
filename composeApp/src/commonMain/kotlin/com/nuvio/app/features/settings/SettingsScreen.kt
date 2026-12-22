@@ -1,5 +1,7 @@
 package com.nuvio.app.features.settings
 
+import androidx.compose.foundation.layout.widthIn
+import com.nuvio.app.core.ui.signRule
 import androidx.compose.runtime.key
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
@@ -1005,33 +1007,29 @@ private fun TabletSettingsScreen(
     val saveableStateHolder = rememberSaveableStateHolder()
     val categoryEntryRequester = remember { FocusRequester() }
 
-    Row(modifier = Modifier.fillMaxSize()) {
-        Surface(
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(
             modifier = Modifier
-                .width(280.dp)
-                .fillMaxSize(),
-            color = MaterialTheme.colorScheme.surface,
+                .align(Alignment.CenterHorizontally)
+                .widthIn(max = 1040.dp)
+                .fillMaxWidth()
+                .padding(top = topOffset, start = 40.dp, end = 40.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = topOffset),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.Bottom,
             ) {
                 Text(
                     text = stringResource(Res.string.compose_settings_page_root),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .padding(bottom = 20.dp),
-                    style = MaterialTheme.typography.displayLarge,
+                    modifier = Modifier.weight(1f).padding(bottom = 12.dp),
+                    style = MaterialTheme.typography.headlineLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
                 )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                Spacer(modifier = Modifier.height(10.dp))
                 SettingsCategory.entries.forEach { category ->
-                    SettingsSidebarItem(
+                    SettingsTabItem(
                         label = stringResource(category.labelRes),
                         icon = category.icon,
                         selected = category == activeCategory,
@@ -1043,15 +1041,7 @@ private fun TabletSettingsScreen(
                             }
                         },
                         modifier = Modifier
-                            .focusProperties {
-                                if (category == SettingsCategory.entries.first()) {
-                                    up = FocusRequester.Cancel
-                                }
-                                if (category == SettingsCategory.entries.last()) {
-                                    down = FocusRequester.Cancel
-                                }
-                                right = ContentEntry.requester
-                            }
+                            .focusProperties { down = ContentEntry.requester }
                             .then(
                                 if (category == activeCategory) {
                                     Modifier.focusRequester(categoryEntryRequester)
@@ -1062,6 +1052,7 @@ private fun TabletSettingsScreen(
                     )
                 }
             }
+            Spacer(modifier = Modifier.fillMaxWidth().height(7.dp).signRule())
         }
 
         saveableStateHolder.SaveableStateProvider(page.name) {
@@ -1118,18 +1109,20 @@ private fun TabletSettingsScreen(
                     onReorder = ::moveSettingsListRow,
                     itemSpacing = 18.dp,
                     modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .widthIn(max = 1040.dp)
                         .fillMaxSize()
                         .nestedScroll(rootSearchRevealConnection)
                         .nuvioDesktopDragScroll(listState, Orientation.Vertical),
                     contentPadding = PaddingValues(
                         start = 40.dp,
-                        top = topOffset,
+                        top = 24.dp,
                         end = 40.dp,
                         bottom = 40.dp + bottomOverlayPadding,
                     ),
-                    scrollThresholdPadding = PaddingValues(top = topOffset, bottom = bottomOverlayPadding),
+                    scrollThresholdPadding = PaddingValues(top = 24.dp, bottom = bottomOverlayPadding),
                 ) {
-                    if (showInternalHeader) {
+                    if (showInternalHeader && page != SettingsPage.Root) {
                         item {
                             val previousPage = page.previousPage()
                             TabletPageHeader(
@@ -1352,7 +1345,7 @@ private fun TabletSettingsScreen(
                         modifier = Modifier
                             .align(Alignment.CenterEnd)
                             .fillMaxHeight()
-                            .padding(top = topOffset, bottom = 8.dp, end = 4.dp),
+                            .padding(top = 8.dp, bottom = 8.dp, end = 4.dp),
                     )
                 }
             }

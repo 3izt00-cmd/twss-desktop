@@ -1,5 +1,7 @@
 package com.nuvio.app.features.details.components
 
+import com.nuvio.app.core.ui.OfficeFigures
+import com.nuvio.app.core.ui.signFrame
 import com.nuvio.app.core.ui.NuvioDesktopAnimation
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -24,7 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.shape.CircleShape
+import com.nuvio.app.core.ui.SignCorner
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
@@ -231,33 +233,21 @@ fun DesktopDetailBackdrop(
         }
 
         if (cinematic) return@BoxWithConstraints
-        val bottomSpreadStrength = ((21f / 9f - aspectRatio) / (5f / 9f)).coerceIn(0f, 1f)
+        // The picture is a band across the top; the page below it is plain black.
         Box(
-            modifier = backdropModifier
+            modifier = Modifier
+                .fillMaxSize()
                 .drawWithCache {
-                    val baseSideFade = Brush.horizontalGradient(
+                    val fade = Brush.verticalGradient(
                         colorStops = arrayOf(
-                            0.00f to sideGradientColor,
-                            0.12f to sideGradientColor.copy(alpha = 0.98f * gradientIntensity),
-                            0.34f to sideGradientColor.copy(alpha = opacity.overlayHeavy * gradientIntensity),
-                            0.62f to sideGradientColor.copy(alpha = opacity.overlayLight * gradientIntensity),
-                            0.86f to sideGradientColor.copy(alpha = opacity.subtle * gradientIntensity),
-                            1.00f to Color.Transparent,
+                            0.00f to sideGradientColor.copy(alpha = 0.35f * gradientIntensity),
+                            0.22f to sideGradientColor.copy(alpha = 0.10f * gradientIntensity),
+                            0.44f to sideGradientColor.copy(alpha = 0.92f),
+                            0.56f to sideGradientColor,
+                            1.00f to sideGradientColor,
                         ),
                     )
-                    val bottomSpread = Brush.radialGradient(
-                        colorStops = arrayOf(
-                            0.00f to sideGradientColor.copy(alpha = 0.12f * gradientIntensity * bottomSpreadStrength),
-                            0.55f to sideGradientColor.copy(alpha = 0.12f * gradientIntensity * bottomSpreadStrength),
-                            1.00f to Color.Transparent,
-                        ),
-                        center = Offset(0f, size.height * 1.15f),
-                        radius = size.width * 0.72f,
-                    )
-                    onDrawBehind {
-                        drawRect(baseSideFade)
-                        if (bottomSpreadStrength > 0f) drawRect(bottomSpread)
-                    }
+                    onDrawBehind { drawRect(fade) }
                 },
         )
     }
@@ -310,16 +300,38 @@ fun DesktopDetailHero(
         val actionHorizontalInset = fullscreenActionHorizontalInsetForWidth(maxWidth.value)
         val pageHorizontalPadding = desktopPageHorizontalPaddingForWidth(maxWidth.value)
 
-        Column(
+        val showPoster = maxWidth >= 1000.dp
+        val showFigures = maxWidth >= 1500.dp
+        // The title's personnel file.
+        Row(
             modifier = Modifier
-                .align(Alignment.BottomStart)
-                .widthIn(max = 760.dp)
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
                 .padding(
                     start = pageHorizontalPadding,
-                    end = space.s32,
-                    bottom = space.s40,
-                ),
+                    end = pageHorizontalPadding,
+                    top = 200.dp,
+                    bottom = space.s32,
+                )
+                .signFrame(radius = 8.dp)
+                .padding(28.dp),
+            horizontalArrangement = Arrangement.spacedBy(space.s32),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
+        meta.poster?.takeIf { showPoster && it.isNotBlank() }?.let { poster ->
+            AsyncImage(
+                model = poster,
+                contentDescription = null,
+                modifier = Modifier
+                    .width(248.dp)
+                    .height(372.dp)
+                    .border(2.dp, colorScheme.onBackground, RoundedCornerShape(5.dp))
+                    .padding(7.dp),
+                contentScale = ContentScale.Crop,
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.widthIn(max = 860.dp)) {
             if (logoUrl != null && !logoLoadError) {
                 AsyncImage(
                     model = logoUrl,
@@ -432,6 +444,11 @@ fun DesktopDetailHero(
                 onPlayLongClick = onPlayLongClick,
             )
         }
+        }
+        if (showFigures) {
+            OfficeFigures(Modifier.size(210.dp).graphicsLayer { alpha = 0.22f })
+        }
+        }
 
         if (heroTrailerSourceUrl != null) {
             Surface(
@@ -446,7 +463,7 @@ fun DesktopDetailHero(
                     )
                     .size(48.dp)
                     .graphicsLayer { alpha = trailerAlpha },
-                shape = CircleShape,
+                shape = SignCorner,
                 color = colorScheme.surfaceVariant.copy(alpha = 0.82f),
                 contentColor = colorScheme.onSurface,
             ) {

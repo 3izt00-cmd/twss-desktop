@@ -1,5 +1,7 @@
 package com.nuvio.app.core.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -74,7 +76,12 @@ fun NuvioDropdownChip(
         Row(
             modifier = (if (fillWidth) Modifier.fillMaxWidth() else Modifier)
                 .clip(tokens.shapes.compactCard)
-                .background(tokens.colors.surface)
+                .background(tokens.colors.background)
+                .border(
+                    tokens.borders.thin,
+                    if (enabled) tokens.colors.borderStrong else tokens.colors.borderDefault,
+                    tokens.shapes.compactCard,
+                )
                 .then(
                     if (enabled) {
                         Modifier
@@ -116,7 +123,8 @@ fun NuvioDropdownChip(
                 expanded = isSheetVisible,
                 onDismissRequest = { isSheetVisible = false },
                 modifier = Modifier.platformTouchScroll().widthIn(min = 180.dp, max = 360.dp),
-                containerColor = tokens.colors.surfacePopover,
+                containerColor = tokens.colors.background,
+                border = BorderStroke(NuvioTokens.Border.medium, tokens.colors.accent),
                 shape = tokens.shapes.compactCard,
             ) {
                 options.forEachIndexed { index, option ->

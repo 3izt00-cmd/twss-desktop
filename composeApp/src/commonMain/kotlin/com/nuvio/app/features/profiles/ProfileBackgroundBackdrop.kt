@@ -34,7 +34,7 @@ fun ProfileBackgroundBackdrop(
     }.collectAsStateWithLifecycle()
     val backgroundCatalog by ProfileBackgroundRepository.catalog.collectAsStateWithLifecycle()
     val profileColor = remember(profile?.avatarColorHex, colorOverride) {
-        colorOverride ?: profile?.avatarColorHex?.let(::parseHexColor) ?: Color(0xFF1E88E5)
+        colorOverride ?: profile?.avatarColorHex?.let(::parseHexColor) ?: Color.White
     }
     val backgroundSelection = remember(
         profile?.profileBackgroundId,

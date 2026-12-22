@@ -1,5 +1,6 @@
 package com.nuvio.app.features.profiles
 
+import com.nuvio.app.core.ui.signFrame
 import com.nuvio.app.core.ui.OfficeSignMark
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -28,7 +29,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
+import com.nuvio.app.core.ui.SignCorner
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -187,8 +188,10 @@ fun ProfileSelectionScreen(
                 Spacer(modifier = Modifier.height(24.dp))
             }
 
-            MemberBrandWordmark(
-                height = if (isTabletLayout) 42.dp else 34.dp,
+            Text(
+                text = "That\u2019s What She Said",
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.graphicsLayer {
                     alpha = titleAlpha.value
                     translationY = titleOffset.value
@@ -214,7 +217,7 @@ fun ProfileSelectionScreen(
             Spacer(modifier = Modifier.height(if (isTabletLayout) 28.dp else 48.dp))
 
             val profiles = profileState.profiles
-            val items = profiles.size + if (isEditMode && profiles.size < MAX_PROFILES) 1 else 0
+            val items = profiles.size + if ((isEditMode || profiles.isEmpty()) && profiles.size < MAX_PROFILES) 1 else 0
 
             if (isTabletLayout) {
                 Box(
@@ -298,7 +301,7 @@ fun ProfileSelectionScreen(
 
             Spacer(modifier = Modifier.height(if (isTabletLayout) 28.dp else 48.dp))
 
-            Box(
+            if (profiles.isNotEmpty()) Box(
                 modifier = Modifier
                     .graphicsLayer { alpha = manageAlpha.value }
                     .clip(RoundedCornerShape(8.dp))
@@ -309,7 +312,7 @@ fun ProfileSelectionScreen(
                     .border(
                         width = 1.dp,
                         color = if (isEditMode) MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
-                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
                         shape = RoundedCornerShape(8.dp),
                     )
                     .nuvioFocusBorder(RoundedCornerShape(8.dp))
@@ -602,18 +605,13 @@ private fun AddProfileCard(
                 modifier = Modifier
                     .size(100.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                    .border(
-                        2.dp,
-                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
-                        RoundedCornerShape(6.dp),
-                    ),
+                    .signFrame(radius = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Add,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(40.dp),
                 )
             }

@@ -149,14 +149,15 @@ fun NuvioSurfaceCard(
 ) {
     val tokens = MaterialTheme.nuvio
     Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = tokens.colors.surface,
+        modifier = modifier.fillMaxWidth().signFrame(radius = 8.dp),
+        color = Color.Transparent,
+        contentColor = tokens.colors.textPrimary,
         shape = tokens.shapes.card,
         tonalElevation = tonalElevation.dp,
         shadowElevation = tokens.elevation.flat,
     ) {
         Column(
-            modifier = Modifier.padding(tokens.spacing.cardPadding),
+            modifier = Modifier.padding(tokens.spacing.cardPadding + 6.dp),
             content = content,
         )
     }
@@ -409,9 +410,9 @@ fun NuvioInputField(
         trailingIcon = trailingContent,
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = tokens.colors.borderFocus,
-            unfocusedBorderColor = tokens.colors.borderDefault,
-            focusedContainerColor = tokens.colors.surfaceCard,
-            unfocusedContainerColor = tokens.colors.surfaceCard,
+            unfocusedBorderColor = tokens.colors.borderStrong,
+            focusedContainerColor = tokens.colors.background,
+            unfocusedContainerColor = tokens.colors.background,
             cursorColor = tokens.colors.accent,
         ),
     )

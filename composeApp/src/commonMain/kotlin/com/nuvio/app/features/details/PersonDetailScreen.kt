@@ -26,7 +26,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
+import com.nuvio.app.core.ui.SignCorner
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -556,15 +556,15 @@ private fun PersonIdentitySidebar(
                 Box(
                     modifier = Modifier
                         .matchParentSize()
-                        .clip(CircleShape)
+                        .clip(SignCorner)
                         .background(accentColor.copy(alpha = 0.14f)),
                 )
                 Box(
                     modifier = Modifier
                         .then(avatarSharedElementModifier)
                         .size(148.dp)
-                        .clip(CircleShape)
-                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.40f), CircleShape)
+                        .clip(SignCorner)
+                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.40f), SignCorner)
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -731,7 +731,7 @@ private fun HeroSection(
             modifier = Modifier
                 .then(avatarSharedElementModifier)
                 .size(avatarSize)
-                .clip(CircleShape)
+                .clip(SignCorner)
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
         ) {
@@ -922,7 +922,7 @@ private fun PersonDetailSkeleton(
                             modifier = Modifier
                                 .then(avatarSharedElementModifier)
                                 .size(140.dp)
-                                .skeleton(CircleShape),
+                                .skeleton(SignCorner),
                             contentAlignment = Alignment.Center,
                         ) {
                             if (!profilePhoto.isNullOrBlank()) {
@@ -1045,15 +1045,15 @@ private fun WidePersonDetailSkeleton(
                 Box(
                     modifier = Modifier
                         .matchParentSize()
-                        .clip(CircleShape)
+                        .clip(SignCorner)
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
                 )
                 Box(
                     modifier = Modifier
                         .then(avatarSharedElementModifier)
                         .size(148.dp)
-                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.40f), CircleShape)
-                        .skeleton(CircleShape),
+                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.40f), SignCorner)
+                        .skeleton(SignCorner),
                     contentAlignment = Alignment.Center,
                 ) {
                     if (!profilePhoto.isNullOrBlank()) {

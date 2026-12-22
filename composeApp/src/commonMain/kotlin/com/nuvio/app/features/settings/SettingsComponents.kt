@@ -1,5 +1,6 @@
 package com.nuvio.app.features.settings
 
+import com.nuvio.app.core.ui.signFrame
 import com.nuvio.app.core.ui.BubbleTail
 import com.nuvio.app.core.ui.SpeechBubbleShape
 import androidx.compose.animation.AnimatedVisibility
@@ -33,7 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
+import com.nuvio.app.core.ui.OfficeSwitch as Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -93,15 +94,12 @@ private fun SettingsCard(
 ) {
     val tokens = MaterialTheme.nuvio
     Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = tokens.colors.surface,
+        modifier = modifier.fillMaxWidth().signFrame(radius = 8.dp),
+        color = Color.Transparent,
+        contentColor = tokens.colors.textPrimary,
         shape = tokens.shapes.card,
-        border = BorderStroke(
-            tokens.borders.thin,
-            tokens.colors.borderStrong,
-        ),
     ) {
-        Column(content = content)
+        Column(modifier = Modifier.padding(6.dp), content = content)
     }
 }
 
@@ -128,9 +126,9 @@ internal fun Modifier.settingsCardSegment(
     val tokens = MaterialTheme.nuvio
     val gap = LocalNuvioListItemSpacing.current ?: tokens.spacing.listGap
     val radius = NuvioTokens.Radius.card
-    val surfaceColor = tokens.colors.surface
-    val borderColor = tokens.colors.borderStrong
-    val borderWidth = tokens.borders.thin
+    val surfaceColor = tokens.colors.background
+    val borderColor = tokens.colors.accent
+    val borderWidth = NuvioTokens.Border.medium
     val roundTop = isFirst || isLifted
     val roundBottom = isLast || isLifted
     val shape = RoundedCornerShape(
@@ -226,6 +224,38 @@ internal fun TabletPageHeader(
                 fontWeight = FontWeight.SemiBold,
             )
         }
+    }
+}
+
+@Composable
+internal fun SettingsTabItem(
+    label: String,
+    icon: ImageVector,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val tokens = MaterialTheme.nuvio
+    val color = if (selected) tokens.colors.onAccent else tokens.colors.textSecondary
+    val bubble = SpeechBubbleShape(BubbleTail.BottomCenter)
+    Row(
+        modifier = modifier
+            .height(50.dp)
+            .background(if (selected) tokens.colors.accent else Color.Transparent, bubble)
+            .nuvioFocusBorder(bubble)
+            .clickable(onClick = onClick)
+            .padding(start = 14.dp, end = 14.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(imageVector = icon, contentDescription = null, tint = color, modifier = Modifier.size(19.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleSmall,
+            color = color,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            maxLines = 1,
+        )
     }
 }
 
@@ -345,7 +375,7 @@ internal fun SettingsNavigationRow(
             if (icon != null || iconPainter != null) {
                 Surface(
                     modifier = Modifier.size(iconSize),
-                    color = tokens.colors.accent.copy(alpha = tokens.opacity.pressed),
+                    color = tokens.colors.accent,
                     shape = tokens.shapes.compactCard,
                 ) {
                     Row(
@@ -364,7 +394,7 @@ internal fun SettingsNavigationRow(
                             Icon(
                                 imageVector = icon,
                                 contentDescription = null,
-                                tint = tokens.colors.accent,
+                                tint = tokens.colors.onAccent,
                             )
                         }
                     }

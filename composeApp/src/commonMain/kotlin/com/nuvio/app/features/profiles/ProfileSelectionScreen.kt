@@ -312,7 +312,7 @@ fun ProfileSelectionScreen(
                     .border(
                         width = 1.dp,
                         color = if (isEditMode) MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
-                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
+                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
                         shape = RoundedCornerShape(8.dp),
                     )
                     .nuvioFocusBorder(RoundedCornerShape(8.dp))
@@ -414,7 +414,7 @@ private fun ProfileAvatarCard(
         }
     }
 
-    val profileShape = RoundedCornerShape(6.dp)
+    val profileShape = RoundedCornerShape(10.dp)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -452,7 +452,7 @@ private fun ProfileAvatarCard(
                 Box(
                     modifier = Modifier
                         .size(110.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(bgColor.copy(alpha = 0.2f)),
                 )
             }
@@ -460,7 +460,7 @@ private fun ProfileAvatarCard(
             Box(
                 modifier = Modifier
                     .size(100.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(
                         if (avatarItem != null) {
                             avatarItem.bgColor?.let { parseHexColor(it) } ?: avatarColor
@@ -469,7 +469,7 @@ private fun ProfileAvatarCard(
                         },
                     )
                     .then(
-                        if (avatarImageUrl == null) Modifier.border(2.dp, avatarColor.copy(alpha = 0.4f), RoundedCornerShape(6.dp))
+                        if (avatarImageUrl == null) Modifier.border(2.dp, avatarColor.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
                         else Modifier,
                     ),
                 contentAlignment = Alignment.Center,
@@ -478,7 +478,7 @@ private fun ProfileAvatarCard(
                     AsyncImage(
                         model = avatarImageUrl,
                         contentDescription = avatarItem?.displayName ?: profile.name,
-                        modifier = Modifier.size(100.dp).clip(RoundedCornerShape(6.dp)),
+                        modifier = Modifier.size(100.dp).clip(RoundedCornerShape(10.dp)),
                         contentScale = ContentScale.Crop,
                         desktopAnimation = NuvioDesktopAnimation.Always,
                     )
@@ -504,9 +504,9 @@ private fun ProfileAvatarCard(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .size(34.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.primary)
-                        .border(2.dp, MaterialTheme.colorScheme.background, RoundedCornerShape(6.dp)),
+                        .border(2.dp, MaterialTheme.colorScheme.background, RoundedCornerShape(10.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -523,9 +523,9 @@ private fun ProfileAvatarCard(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .size(30.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .border(2.dp, MaterialTheme.colorScheme.background, RoundedCornerShape(6.dp)),
+                        .border(2.dp, MaterialTheme.colorScheme.background, RoundedCornerShape(10.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -575,7 +575,7 @@ private fun AddProfileCard(
     val isPressed by interactionSource.collectIsPressedAsState()
     val pressScale = if (isPressed) 0.95f else 1f
 
-    val addProfileShape = RoundedCornerShape(6.dp)
+    val addProfileShape = RoundedCornerShape(10.dp)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -604,7 +604,7 @@ private fun AddProfileCard(
             Box(
                 modifier = Modifier
                     .size(100.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .signFrame(radius = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {

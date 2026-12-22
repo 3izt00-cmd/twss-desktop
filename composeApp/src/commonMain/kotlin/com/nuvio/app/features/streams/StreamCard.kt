@@ -210,7 +210,7 @@ internal fun StreamCard(
                         contentDescription = stream.addonName,
                         modifier = Modifier
                             .size(28.dp)
-                            .clip(RoundedCornerShape(6.dp)),
+                            .clip(RoundedCornerShape(10.dp)),
                         contentScale = ContentScale.Fit,
                     )
                 }

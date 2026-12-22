@@ -270,7 +270,7 @@ internal fun MessageRow(
                 text = stringResource(Res.string.party_chat_not_sent),
                 modifier = Modifier
                     .padding(top = 4.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .clickable { PartyChat.retry(message.key) }
                     .padding(horizontal = 4.dp, vertical = 2.dp),
                 style = MaterialTheme.typography.labelSmall,

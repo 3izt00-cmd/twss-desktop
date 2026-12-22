@@ -1645,7 +1645,7 @@
     <string name="profile_create_profile">إنشاء ملف شخصي</string>
     <string name="profile_custom_avatar_selected">تم اختيار رابط صورة رمزية مخصصة.</string>
     <string name="profile_custom_avatar_url">رابط صورة رمزية مخصصة</string>
-    <string name="profile_custom_avatar_url_description">الصق رابط صورة، أو اترك هذا الحقل فارغًا لاستخدام كتالوج الصور الرمزية المدمجة.</string>
+    <string name="profile_custom_avatar_url_description">الصق رابط صورة، أو اتركه فارغًا ويظهر أول حرف من الاسم.</string>
     <string name="profile_custom_avatar_url_placeholder">https://example.com/avatar.png</string>
     <string name="profile_delete_confirm_message">سيتم حذف جميع بيانات "%1$s" نهائيًا.</string>
     <string name="profile_delete_title">حذف الملف الشخصي</string>

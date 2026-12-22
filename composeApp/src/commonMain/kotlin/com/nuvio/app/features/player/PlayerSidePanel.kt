@@ -261,12 +261,12 @@ private fun AddonFilterChip(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(containerColor)
             .border(
                 1.dp,
                 if (hasError) tokens.colors.danger.copy(alpha = 0.7f) else tokens.colors.borderDefault,
-                RoundedCornerShape(6.dp),
+                RoundedCornerShape(10.dp),
             )
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),

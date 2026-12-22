@@ -204,9 +204,9 @@ internal fun TabletStreamsLayout(
                         } else {
                             Brush.verticalGradient(
                                 colors = listOf(
-                                    Color.Black.copy(alpha = 0.2f),
-                                    Color.Black.copy(alpha = 0.4f),
-                                    Color.Black.copy(alpha = 0.6f),
+                                    com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.2f),
+                                    com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.4f),
+                                    com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.6f),
                                 ),
                             )
                         },
@@ -257,7 +257,7 @@ internal fun TabletStreamsLayout(
                         inputScale = HazeInputScale.Fixed(0.66f)
                         blurRadius = 56.dp
                     }
-                    .background(Color.Black.copy(alpha = 0.36f)),
+                    .background(com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.36f)),
             ) {
                 Column(
                     modifier = Modifier
@@ -380,9 +380,9 @@ private fun LegacyTabletStreamsLayout(
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                Color.Black.copy(alpha = 0.2f),
-                                Color.Black.copy(alpha = 0.4f),
-                                Color.Black.copy(alpha = 0.6f),
+                                com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.2f),
+                                com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.4f),
+                                com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.6f),
                             ),
                         ),
                     ),
@@ -435,7 +435,7 @@ private fun LegacyTabletStreamsLayout(
                             inputScale = HazeInputScale.Fixed(0.66f)
                             blurRadius = 56.dp
                         }
-                        .background(Color.Black.copy(alpha = 0.36f)),
+                        .background(com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.36f)),
                 ) {
                     CompositionLocalProvider(LocalOnBackdrop provides true) {
                         Column(
@@ -514,7 +514,7 @@ private fun TabletMovieInfoPanel(
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-0.5).sp,
                     shadow = Shadow(
-                        color = Color.Black.copy(alpha = 0.8f),
+                        color = com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.8f),
                         offset = Offset(0f, 2f),
                         blurRadius = 4f,
                     ),
@@ -550,7 +550,7 @@ private fun TabletEpisodeInfoPanel(
     var logoLoadError by remember(logo) { mutableStateOf(false) }
     val logoUrl = logo?.takeIf { it.isNotBlank() }
     val textShadow = Shadow(
-        color = Color.Black,
+        color = com.nuvio.app.core.ui.SoftShade,
         offset = Offset(0f, 0f),
         blurRadius = 4f,
     )
@@ -645,7 +645,7 @@ private fun ActiveScrapersStatusBlock(
             activeScrapers.forEach { addonName ->
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
                         .padding(horizontal = 8.dp, vertical = 3.dp),
                 ) {

@@ -1,7 +1,6 @@
 package com.nuvio.app.features.settings
 
 import androidx.compose.foundation.layout.widthIn
-import com.nuvio.app.core.ui.signRule
 import androidx.compose.runtime.key
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
@@ -1052,7 +1051,7 @@ private fun TabletSettingsScreen(
                     )
                 }
             }
-            Spacer(modifier = Modifier.fillMaxWidth().height(7.dp).signRule())
+            Spacer(modifier = Modifier.height(7.dp))
         }
 
         saveableStateHolder.SaveableStateProvider(page.name) {

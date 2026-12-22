@@ -156,7 +156,7 @@ internal fun EpisodeStatus(
         color = content,
         maxLines = 1,
         modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(background)
             .padding(horizontal = if (background == Color.Transparent) 0.dp else 6.dp, vertical = 2.dp),
     )

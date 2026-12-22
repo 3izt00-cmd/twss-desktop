@@ -76,7 +76,7 @@ fun NuvioDropdownChip(
         Row(
             modifier = (if (fillWidth) Modifier.fillMaxWidth() else Modifier)
                 .clip(tokens.shapes.compactCard)
-                .background(tokens.colors.background)
+                .background(tokens.colors.surface)
                 .border(
                     tokens.borders.thin,
                     if (enabled) tokens.colors.borderStrong else tokens.colors.borderDefault,
@@ -123,8 +123,8 @@ fun NuvioDropdownChip(
                 expanded = isSheetVisible,
                 onDismissRequest = { isSheetVisible = false },
                 modifier = Modifier.platformTouchScroll().widthIn(min = 180.dp, max = 360.dp),
-                containerColor = tokens.colors.background,
-                border = BorderStroke(NuvioTokens.Border.medium, tokens.colors.accent),
+                containerColor = tokens.colors.surfaceCard,
+                border = BorderStroke(NuvioTokens.Border.thin, tokens.colors.borderSubtle),
                 shape = tokens.shapes.compactCard,
             ) {
                 options.forEachIndexed { index, option ->

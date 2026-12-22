@@ -3,7 +3,7 @@ package com.nuvio.app.features.player.desktop
 import androidx.compose.ui.awt.ComposeWindow
 import java.awt.Window
 
-private const val NuvioWindowBackgroundRgb = 0x000000
+private const val NuvioWindowBackgroundRgb = 0x232A35
 private const val NuvioWindowTextRgb = 0xF5F7F8
 
 /**

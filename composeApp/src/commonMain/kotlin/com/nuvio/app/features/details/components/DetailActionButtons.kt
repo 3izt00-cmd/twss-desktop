@@ -101,7 +101,7 @@ fun DetailActionButtons(
     val buttonHeight = if (isTablet) 56.dp else 52.dp
     val iconButtonSize = buttonHeight
     val playTail = 8.dp
-    val playShape = remember { SpeechBubbleShape(BubbleTail.Bottom) }
+    val playShape = remember { SpeechBubbleShape(BubbleTail.Bottom, radius = 14.dp) }
     val hapticFeedback = LocalHapticFeedback.current
     var actionsExpanded by remember { mutableStateOf(false) }
     val menuProgress by animateFloatAsState(
@@ -130,8 +130,8 @@ fun DetailActionButtons(
                     .height(buttonHeight + playTail)
                     .nuvioFocusBorder(playShape),
                 shape = playShape,
-                color = if (playEnabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
-                contentColor = if (playEnabled) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                color = if (playEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = if (playEnabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
             ) {
                 Row(
                     modifier = Modifier
@@ -229,14 +229,14 @@ fun DetailActionButtons(
                     Surface(
                         modifier = Modifier
                             .size(iconButtonSize),
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = if (actionsExpanded) {
-                            MaterialTheme.colorScheme.onBackground
+                            MaterialTheme.colorScheme.primary
                         } else {
                             backdropControlColor(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.82f))
                         },
                         contentColor = if (actionsExpanded) {
-                            MaterialTheme.colorScheme.background
+                            MaterialTheme.colorScheme.onPrimary
                         } else {
                             MaterialTheme.colorScheme.onSurface
                         },
@@ -244,7 +244,7 @@ fun DetailActionButtons(
                         Box(
                             modifier = Modifier
                                 .size(iconButtonSize)
-                                .nuvioFocusBorder(RoundedCornerShape(6.dp))
+                                .nuvioFocusBorder(RoundedCornerShape(10.dp))
                                 .clickable(role = Role.Button) {
                                     hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     actionsExpanded = !actionsExpanded
@@ -340,14 +340,14 @@ internal fun DetailIconAction(
                 scaleX = 0.86f + (0.14f * progress)
                 scaleY = 0.86f + (0.14f * progress)
             },
-            shape = RoundedCornerShape(6.dp),
+            shape = RoundedCornerShape(10.dp),
             color = if (active) {
-                MaterialTheme.colorScheme.onBackground
+                MaterialTheme.colorScheme.primary
             } else {
                 backdropControlColor(MaterialTheme.colorScheme.surfaceVariant)
             },
             contentColor = if (active) {
-                MaterialTheme.colorScheme.background
+                MaterialTheme.colorScheme.onPrimary
             } else {
                 MaterialTheme.colorScheme.onSurface
             },
@@ -356,7 +356,7 @@ internal fun DetailIconAction(
             Box(
                 modifier = Modifier
                     .size(size)
-                    .nuvioFocusBorder(RoundedCornerShape(6.dp))
+                    .nuvioFocusBorder(RoundedCornerShape(10.dp))
                     .combinedClickable(
                         onClick = onClick,
                         onLongClick = onLongClick,

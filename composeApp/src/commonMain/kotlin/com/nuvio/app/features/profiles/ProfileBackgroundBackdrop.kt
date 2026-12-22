@@ -86,7 +86,7 @@ fun ProfileBackgroundBackdrop(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color.Black.copy(alpha = 0.28f)),
+                        .background(com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.28f)),
                 )
             }
         }

@@ -127,8 +127,8 @@ fun DetailHero(
                     .background(
                         Brush.verticalGradient(
                             0f to Color.Transparent,
-                            0.4f to Color.Black.copy(alpha = 0.42f),
-                            0.6f to Color.Black.copy(alpha = 0.48f),
+                            0.4f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.42f),
+                            0.6f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.48f),
                             1f to Color.Transparent,
                         ),
                     ),

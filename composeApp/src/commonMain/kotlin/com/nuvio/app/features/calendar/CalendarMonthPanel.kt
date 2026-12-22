@@ -283,7 +283,7 @@ private fun MonthCell(cell: CalendarMonthCell, selected: Boolean, wideArtwork: B
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.65f), 0.55f to Color.Transparent)),
+                    .background(Brush.verticalGradient(0f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.65f), 0.55f to Color.Transparent)),
             )
         }
         Text(
@@ -309,8 +309,8 @@ private fun MonthCell(cell: CalendarMonthCell, selected: Boolean, wideArtwork: B
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(3.dp)
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(Color.Black.copy(alpha = 0.65f))
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.65f))
                     .padding(horizontal = 4.dp),
             )
         }

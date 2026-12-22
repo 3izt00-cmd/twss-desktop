@@ -1,7 +1,7 @@
 package com.nuvio.app.features.details.components
 
-import com.nuvio.app.core.ui.OfficeFigures
-import com.nuvio.app.core.ui.signFrame
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.LayoutDirection
 import com.nuvio.app.core.ui.NuvioDesktopAnimation
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -233,21 +233,30 @@ fun DesktopDetailBackdrop(
         }
 
         if (cinematic) return@BoxWithConstraints
-        // The picture is a band across the top; the page below it is plain black.
+        // The picture melts into the one page colour, below and behind the words.
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .drawWithCache {
                     val fade = Brush.verticalGradient(
                         colorStops = arrayOf(
-                            0.00f to sideGradientColor.copy(alpha = 0.35f * gradientIntensity),
-                            0.22f to sideGradientColor.copy(alpha = 0.10f * gradientIntensity),
-                            0.44f to sideGradientColor.copy(alpha = 0.92f),
-                            0.56f to sideGradientColor,
+                            0.00f to sideGradientColor.copy(alpha = 0.20f * gradientIntensity),
+                            0.25f to sideGradientColor.copy(alpha = 0.25f * gradientIntensity),
+                            0.48f to sideGradientColor.copy(alpha = 0.82f),
+                            0.62f to sideGradientColor,
                             1.00f to sideGradientColor,
                         ),
                     )
-                    onDrawBehind { drawRect(fade) }
+                    val words = listOf(sideGradientColor.copy(alpha = 0.92f * gradientIntensity), sideGradientColor.copy(alpha = 0f))
+                    val side = if (layoutDirection == LayoutDirection.Rtl) {
+                        Brush.horizontalGradient(words, startX = size.width, endX = size.width * 0.3f)
+                    } else {
+                        Brush.horizontalGradient(words, startX = 0f, endX = size.width * 0.7f)
+                    }
+                    onDrawBehind {
+                        drawRect(side)
+                        drawRect(fade)
+                    }
                 },
         )
     }
@@ -301,8 +310,7 @@ fun DesktopDetailHero(
         val pageHorizontalPadding = desktopPageHorizontalPaddingForWidth(maxWidth.value)
 
         val showPoster = maxWidth >= 1000.dp
-        val showFigures = maxWidth >= 1500.dp
-        // The title's personnel file.
+        // Poster and words, straight on the page.
         Row(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -313,10 +321,8 @@ fun DesktopDetailHero(
                     top = 200.dp,
                     bottom = space.s32,
                 )
-                .signFrame(radius = 8.dp)
-                .padding(28.dp),
-            horizontalArrangement = Arrangement.spacedBy(space.s32),
-            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(space.s40),
+            verticalAlignment = Alignment.Bottom,
         ) {
         meta.poster?.takeIf { showPoster && it.isNotBlank() }?.let { poster ->
             AsyncImage(
@@ -325,8 +331,7 @@ fun DesktopDetailHero(
                 modifier = Modifier
                     .width(248.dp)
                     .height(372.dp)
-                    .border(2.dp, colorScheme.onBackground, RoundedCornerShape(5.dp))
-                    .padding(7.dp),
+                    .clip(RoundedCornerShape(16.dp)),
                 contentScale = ContentScale.Crop,
             )
         }
@@ -444,9 +449,6 @@ fun DesktopDetailHero(
                 onPlayLongClick = onPlayLongClick,
             )
         }
-        }
-        if (showFigures) {
-            OfficeFigures(Modifier.size(210.dp).graphicsLayer { alpha = 0.22f })
         }
         }
 

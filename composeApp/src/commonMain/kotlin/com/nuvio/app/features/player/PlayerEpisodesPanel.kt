@@ -325,7 +325,7 @@ private fun EpisodeRow(
     onClick: () -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    val cardShape = RoundedCornerShape(6.dp)
+    val cardShape = RoundedCornerShape(10.dp)
     val shouldBlurArtwork = blurUnwatchedEpisodes && !isWatched
     val playingDescription = stringResource(Res.string.compose_player_playing)
     val episodeCode = when {
@@ -384,7 +384,7 @@ private fun EpisodeRow(
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .padding(8.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(Color.Black.copy(alpha = 0.75f))
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                     color = Color.White,

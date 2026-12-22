@@ -4,7 +4,6 @@ import androidx.compose.ui.text.font.FontWeight
 import com.nuvio.app.core.ui.BubbleTail
 import com.nuvio.app.core.ui.OfficeSignMark
 import com.nuvio.app.core.ui.SpeechBubbleShape
-import com.nuvio.app.core.ui.signEdge
 import nuvio.composeapp.generated.resources.sidebar_home
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -367,9 +366,9 @@ internal fun TabletFloatingTopBar(
 
     val surfaceColor by animateColorAsState(
         targetValue = if (isFrosted) {
-            Color(0xFF1C1C1E).copy(alpha = 0.30f)
+            Color(0xFF2B3340).copy(alpha = 0.30f)
         } else {
-            Color(0xFF0F0F11).copy(alpha = 0.20f)
+            Color(0xFF2B3340).copy(alpha = 0.20f)
         },
         animationSpec = tween(
             durationMillis = 320,
@@ -753,7 +752,7 @@ internal fun DesktopHoverSidebar(
         contentColor = tokens.colors.textPrimary,
     ) {
         BoxWithConstraints(
-            modifier = Modifier.fillMaxSize().signEdge(),
+            modifier = Modifier.fillMaxSize(),
         ) {
             if (maxHeight >= 520.dp && !profileStackVisible) {
                 Row(
@@ -920,7 +919,7 @@ private fun DesktopSidebarProfileTrigger(
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Color.Transparent,
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(10.dp),
     ) {
         Row(
             modifier = Modifier
@@ -992,7 +991,7 @@ private fun DesktopSidebarItem(
                 id = id,
                 zone = ControllerFocusZone.Navigation,
                 isDefaultFocus = selected,
-                shape = RoundedCornerShape(6.dp),
+                shape = RoundedCornerShape(10.dp),
                 cornerRadius = 6.dp,
                 scaleOnFocus = 1.03f,
                 selectLabel = label,

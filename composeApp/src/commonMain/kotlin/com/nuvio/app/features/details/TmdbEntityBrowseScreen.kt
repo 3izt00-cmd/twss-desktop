@@ -410,7 +410,7 @@ private fun EntityIdentitySidebar(
                     modifier = Modifier
                         .width(184.dp)
                         .height(104.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(Color.White)
                         .padding(18.dp),
                     contentAlignment = Alignment.Center,
@@ -676,7 +676,7 @@ private fun EntityBrowseSkeleton() {
                 modifier = Modifier
                     .width(200.dp)
                     .height(28.dp)
-                    .skeleton(RoundedCornerShape(6.dp)),
+                    .skeleton(RoundedCornerShape(10.dp)),
             )
             Spacer(modifier = Modifier.height(10.dp))
             Box(

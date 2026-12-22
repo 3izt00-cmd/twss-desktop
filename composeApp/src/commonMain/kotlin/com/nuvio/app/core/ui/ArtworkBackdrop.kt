@@ -48,9 +48,9 @@ internal fun backdropControlColor(default: Color): Color =
 
 private val backdropCache = linkedMapOf<String, ImageBitmap>()
 internal val backdropScrim = Brush.verticalGradient(
-    0f to Color.Black.copy(alpha = 0.34f),
-    0.55f to Color.Black.copy(alpha = 0.48f),
-    1f to Color.Black.copy(alpha = 0.64f),
+    0f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.34f),
+    0.55f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.48f),
+    1f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.64f),
 )
 
 internal suspend fun loadArtworkThumbnail(context: PlatformContext, imageUrl: String): coil3.Image? {

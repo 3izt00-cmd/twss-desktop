@@ -70,7 +70,7 @@ internal fun SupporterMembershipCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(CardColor),
     ) {
         when {

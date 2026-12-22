@@ -111,7 +111,7 @@ fun NextEpisodeCard(
             fadeOut(animationSpec = tween(160)),
         modifier = modifier,
     ) {
-        val shape = RoundedCornerShape(6.dp)
+        val shape = RoundedCornerShape(10.dp)
         Row(
             modifier = Modifier
                 .widthIn(max = if (stillWatchingCountdownSec != null) 360.dp else 292.dp)

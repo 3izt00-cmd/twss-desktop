@@ -341,7 +341,7 @@ fun StreamsScreen(
                 onClick = onBack,
                 modifier = if (isDesktop) Modifier else Modifier.size(40.dp),
                 containerColor = if (isDesktop) {
-                    Color.Black.copy(alpha = 0.34f)
+                    com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.34f)
                 } else {
                     MaterialTheme.colorScheme.background.copy(alpha = 0.45f)
                 },
@@ -579,7 +579,7 @@ internal fun ResumeBanner(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(backdropControlColor(MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)))
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
@@ -664,7 +664,7 @@ private fun EpisodeHeaderArtwork(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = if (cinematic) 0.34f else 0.1f)),
+                .background(com.nuvio.app.core.ui.SoftShade.copy(alpha = if (cinematic) 0.34f else 0.1f)),
         )
 
         if (!cinematic) {
@@ -676,7 +676,7 @@ private fun EpisodeHeaderArtwork(
                         Brush.verticalGradient(
                             0.0f to Color.Transparent,
                             0.58f to Color.Transparent,
-                            0.8f to Color.Black.copy(alpha = 0.42f),
+                            0.8f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.42f),
                             0.93f to background.copy(alpha = 0.84f),
                             1.0f to background,
                         ),
@@ -1270,7 +1270,7 @@ private fun DesktopStreamActionRow(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
-    val rowShape = RoundedCornerShape(5.dp)
+    val rowShape = RoundedCornerShape(10.dp)
 
     Row(
         modifier = Modifier

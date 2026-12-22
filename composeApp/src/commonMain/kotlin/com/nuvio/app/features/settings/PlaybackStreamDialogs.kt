@@ -280,7 +280,7 @@ internal fun StreamAutoPlayRegexDialog(
                         regex = pattern
                         regexError = null
                     },
-                    shape = RoundedCornerShape(6.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                 ) {
                     Text(

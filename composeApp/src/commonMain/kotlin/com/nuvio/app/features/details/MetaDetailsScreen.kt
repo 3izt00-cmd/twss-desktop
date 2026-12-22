@@ -1732,7 +1732,7 @@ fun MetaDetailsScreen(
                                     .statusBarsPadding()
                                     .padding(start = desktopPageHorizontalPadding, top = 32.dp)
                                     .zIndex(2f),
-                                containerColor = Color.Black.copy(alpha = 0.34f),
+                                containerColor = com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.34f),
                                 showContainerOnDesktop = true,
                                 contentColor = MaterialTheme.colorScheme.onBackground,
                                 buttonSize = 48.dp,
@@ -2053,7 +2053,7 @@ fun MetaDetailsScreen(
                         start = loadingBackButtonStartPadding,
                         top = loadingBackButtonTopPadding,
                     ),
-                    containerColor = if (isDesktop) Color.Black.copy(alpha = 0.34f) else Color.Transparent,
+                    containerColor = if (isDesktop) com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.34f) else Color.Transparent,
                     showContainerOnDesktop = isDesktop,
                     contentColor = MaterialTheme.colorScheme.onBackground,
                     buttonSize = if (isDesktop) 48.dp else 40.dp,

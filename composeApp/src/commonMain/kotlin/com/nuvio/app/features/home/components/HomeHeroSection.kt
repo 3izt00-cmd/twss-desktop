@@ -2,7 +2,6 @@ package com.nuvio.app.features.home.components
 
 import androidx.compose.foundation.border
 import com.nuvio.app.core.ui.DesktopNavigationBarHeight
-import com.nuvio.app.core.ui.signFrame
 import com.nuvio.app.core.ui.BubbleTail
 import com.nuvio.app.core.ui.OfficePlayIcon
 import com.nuvio.app.core.ui.SpeechBubbleShape
@@ -711,12 +710,12 @@ private fun DefaultHomeHeroFrame(
                 Spacer(modifier = Modifier.height(14.dp))
                 Surface(
                     modifier = Modifier
-                        .nuvioFocusBorder(RoundedCornerShape(6.dp))
+                        .nuvioFocusBorder(RoundedCornerShape(10.dp))
                         .controllerFocusable(
                             id = "home_hero_view_details",
                             zone = ControllerFocusZone.Content,
                             groupKey = "home_hero",
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(10.dp),
                             cornerRadius = 6.dp,
                             selectLabel = stringResource(Res.string.home_view_details),
                             onSelect = { onItemClick?.invoke(currentHeroItem(items, pagerState)) },
@@ -726,7 +725,7 @@ private fun DefaultHomeHeroFrame(
                         },
                     color = MaterialTheme.colorScheme.onBackground,
                     contentColor = MaterialTheme.colorScheme.background,
-                    shape = RoundedCornerShape(6.dp),
+                    shape = RoundedCornerShape(10.dp),
                 ) {
                     Text(
                         text = stringResource(Res.string.home_view_details),
@@ -765,11 +764,10 @@ private fun DesktopHomeHeroFrame(
     onItemClick: ((MetaPreview) -> Unit)?,
     onTrailerActiveChange: (Boolean) -> Unit,
 ) {
-    val line = MaterialTheme.colorScheme.onBackground
     var heroTrailerMuted by rememberSaveable { mutableStateOf(true) }
     var heroTrailerPlaying by remember { mutableStateOf(false) }
 
-    // The banner is a door sign: the title's file on one side, its picture on the other.
+    // The words sit straight on the page; the picture is a rounded card beside them.
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -781,8 +779,6 @@ private fun DesktopHomeHeroFrame(
                 top = DesktopNavigationBarHeight + 24.dp,
                 bottom = 24.dp,
             )
-            .signFrame(radius = 8.dp)
-            .padding(9.dp),
     ) {
         Row(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -790,7 +786,7 @@ private fun DesktopHomeHeroFrame(
                     .weight(0.4f)
                     .fillMaxHeight()
                     .clipToBounds()
-                    .padding(start = 28.dp, end = 28.dp, top = 20.dp, bottom = 20.dp),
+                    .padding(end = 36.dp, top = 20.dp, bottom = 20.dp),
             ) {
                 Box(
                     modifier = Modifier.fillMaxWidth().weight(1f),
@@ -814,12 +810,11 @@ private fun DesktopHomeHeroFrame(
                     modifier = Modifier.padding(top = 16.dp),
                 )
             }
-            Spacer(modifier = Modifier.width(2.dp).fillMaxHeight().background(line))
             Box(
                 modifier = Modifier
                     .weight(0.6f)
                     .fillMaxHeight()
-                    .clipToBounds(),
+                    .clip(RoundedCornerShape(20.dp)),
             ) {
                 HeroBackgroundLayers(
                     items = items,
@@ -877,7 +872,7 @@ private fun HeroPageIndicatorRow(
         repeat(itemCount) { index ->
             val page = heroPageForItem(pagerState.currentPage, index, itemCount)
             val activeFraction = heroPageVisibility(pagerState, page)
-            val line = MaterialTheme.colorScheme.onBackground
+            val line = MaterialTheme.colorScheme.primary
             val active = activeFraction > 0.5f
             Box(
                 modifier = Modifier
@@ -888,15 +883,14 @@ private fun HeroPageIndicatorRow(
                             pagerState.animateScrollToPage(heroPageForItem(pagerState.currentPage, index, itemCount))
                         }
                     }
-                    .background(if (active) line else Color.Transparent)
-                    .border(1.dp, line.copy(alpha = 0.75f), SignCorner)
+                    .background(if (active) line else MaterialTheme.colorScheme.surface)
                     .size(26.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = (index + 1).toString(),
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (active) MaterialTheme.colorScheme.background else line,
+                    color = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -1126,27 +1120,27 @@ private fun DesktopHeroContentBlock(
                 Surface(
                     modifier = Modifier
                         .height(56.dp)
-                        .nuvioFocusBorder(RoundedCornerShape(6.dp))
+                        .nuvioFocusBorder(RoundedCornerShape(10.dp))
                         .controllerFocusable(
                             id = "home_hero_view_details",
                             zone = ControllerFocusZone.Content,
                             groupKey = "home_hero",
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(10.dp),
                             cornerRadius = 6.dp,
                             selectLabel = stringResource(Res.string.home_view_details),
                             onSelect = { onItemClick(item) },
                         )
                         .clickable { onItemClick(item) },
-                    color = colorScheme.onBackground,
-                    contentColor = colorScheme.background,
-                    shape = SpeechBubbleShape(BubbleTail.Bottom),
+                    color = colorScheme.primary,
+                    contentColor = colorScheme.onPrimary,
+                    shape = SpeechBubbleShape(BubbleTail.Bottom, radius = 14.dp),
                 ) {
                     Row(
                         modifier = Modifier.padding(start = 20.dp, end = 24.dp, bottom = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        OfficePlayIcon(colorScheme.background)
+                        OfficePlayIcon(colorScheme.onPrimary)
                         Text(
                             text = stringResource(Res.string.home_view_details),
                             style = MaterialTheme.typography.titleSmall,

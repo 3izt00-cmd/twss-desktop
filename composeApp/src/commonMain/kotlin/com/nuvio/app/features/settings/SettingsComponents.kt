@@ -126,9 +126,7 @@ internal fun Modifier.settingsCardSegment(
     val tokens = MaterialTheme.nuvio
     val gap = LocalNuvioListItemSpacing.current ?: tokens.spacing.listGap
     val radius = NuvioTokens.Radius.card
-    val surfaceColor = tokens.colors.background
-    val borderColor = tokens.colors.accent
-    val borderWidth = NuvioTokens.Border.medium
+    val surfaceColor = tokens.colors.surface
     val roundTop = isFirst || isLifted
     val roundBottom = isLast || isLifted
     val shape = RoundedCornerShape(
@@ -155,20 +153,12 @@ internal fun Modifier.settingsCardSegment(
             val cornerRadius = radius.toPx()
             val top = if (roundTop) 0f else -2 * cornerRadius
             val bottom = if (roundBottom) size.height else size.height + 2 * cornerRadius
-            val stroke = borderWidth.toPx()
             clipRect {
                 drawRoundRect(
                     color = surfaceColor,
                     topLeft = Offset(0f, top),
                     size = Size(size.width, bottom - top),
                     cornerRadius = CornerRadius(cornerRadius),
-                )
-                drawRoundRect(
-                    color = borderColor,
-                    topLeft = Offset(stroke / 2, top + stroke / 2),
-                    size = Size(size.width - stroke, bottom - top - stroke),
-                    cornerRadius = CornerRadius(cornerRadius),
-                    style = Stroke(stroke),
                 )
             }
         }
@@ -236,12 +226,12 @@ internal fun SettingsTabItem(
     modifier: Modifier = Modifier,
 ) {
     val tokens = MaterialTheme.nuvio
-    val color = if (selected) tokens.colors.onAccent else tokens.colors.textSecondary
+    val color = if (selected) tokens.colors.accent else tokens.colors.textSecondary
     val bubble = SpeechBubbleShape(BubbleTail.BottomCenter)
     Row(
         modifier = modifier
             .height(50.dp)
-            .background(if (selected) tokens.colors.accent else Color.Transparent, bubble)
+            .background(if (selected) tokens.colors.surfaceCard else Color.Transparent, bubble)
             .nuvioFocusBorder(bubble)
             .clickable(onClick = onClick)
             .padding(start = 14.dp, end = 14.dp, bottom = 8.dp),

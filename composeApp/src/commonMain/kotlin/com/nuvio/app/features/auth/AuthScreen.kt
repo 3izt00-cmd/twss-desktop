@@ -41,14 +41,13 @@ import com.nuvio.app.core.ui.OfficeFigures
 import com.nuvio.app.core.ui.OfficePlayIcon
 import com.nuvio.app.core.ui.SpeechBubbleShape
 import com.nuvio.app.core.ui.nuvioFocusBorder
-import com.nuvio.app.core.ui.signFrame
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.compose_auth_continue_without_account
 import nuvio.composeapp.generated.resources.compose_auth_store_locally
 import org.jetbrains.compose.resources.stringResource
 
-internal val AuthTextPrimary = Color(0xFFF5F7F8)
-internal val AuthTextSecondary = Color(0xFF969CA3)
+internal val AuthTextPrimary = Color(0xFFEEF0F3)
+internal val AuthTextSecondary = Color(0xFFA3ACB9)
 private val AuthPrimaryButtonBackground = Color(0xFFF5F5F5)
 private val AuthPrimaryButtonText = Color(0xFF111111)
 internal val AuthFieldBackground = Color.White.copy(alpha = 0.04f)
@@ -64,9 +63,7 @@ fun AuthScreen(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
-            .padding(16.dp)
-            .signFrame(radius = 14.dp),
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center,
     ) {
         val figures = minOf(maxHeight * 0.42f, maxWidth * 0.6f, 420.dp)
@@ -94,8 +91,8 @@ fun AuthScreen(
                 modifier = Modifier
                     .height(72.dp)
                     .widthIn(min = 300.dp)
-                    .background(Color.White, SpeechBubbleShape(BubbleTail.BottomCenter, tail = 12.dp))
-                    .nuvioFocusBorder(RoundedCornerShape(6.dp))
+                    .background(MaterialTheme.colorScheme.primary, SpeechBubbleShape(BubbleTail.BottomCenter, tail = 12.dp, radius = 16.dp))
+                    .nuvioFocusBorder(RoundedCornerShape(10.dp))
                     .clickable(role = Role.Button) {
                         DeviceLinkAuthRepository.cancel()
                         AuthRepository.signInAnonymously()
@@ -104,11 +101,11 @@ fun AuthScreen(
                 horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                OfficePlayIcon(Color.Black, size = 18.dp)
+                OfficePlayIcon(MaterialTheme.colorScheme.onPrimary, size = 18.dp)
                 Text(
                     text = stringResource(Res.string.compose_auth_continue_without_account),
                     style = MaterialTheme.typography.titleLarge,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -138,7 +135,7 @@ internal fun AuthPrimaryButton(
             .fillMaxWidth()
             .height(height),
         enabled = enabled,
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(10.dp),
         contentPadding = PaddingValues(0.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = AuthPrimaryButtonBackground,
@@ -183,7 +180,7 @@ internal fun AuthSecondaryButton(
             .fillMaxWidth()
             .height(height),
         enabled = enabled,
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(10.dp),
         border = BorderStroke(1.dp, AuthSecondaryButtonBorder),
         contentPadding = PaddingValues(0.dp),
         colors = ButtonDefaults.buttonColors(

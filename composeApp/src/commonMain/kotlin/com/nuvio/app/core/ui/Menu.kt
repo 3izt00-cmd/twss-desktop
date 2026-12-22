@@ -46,10 +46,10 @@ fun Menu(
         modifier = modifier.platformTouchScroll().widthIn(min = MenuMinWidth),
         offset = offset,
         shape = MenuShape,
-        containerColor = tokens.colors.background,
+        containerColor = tokens.colors.surfaceCard,
         tonalElevation = tokens.elevation.flat,
         shadowElevation = tokens.elevation.overlay,
-        border = BorderStroke(NuvioTokens.Border.medium, tokens.colors.accent),
+        border = BorderStroke(NuvioTokens.Border.thin, tokens.colors.borderSubtle),
         content = content,
     )
 }

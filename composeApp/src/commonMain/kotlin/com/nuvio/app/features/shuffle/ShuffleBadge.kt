@@ -18,6 +18,6 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun ShuffleBadge(modifier: Modifier = Modifier) {
     Icon(Icons.Default.Shuffle, contentDescription = stringResource(Res.string.shuffle_badge),
-        tint = Color.White, modifier = modifier.background(Color.Black.copy(alpha = 0.8f), SignCorner)
+        tint = Color.White, modifier = modifier.background(com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.8f), SignCorner)
             .padding(6.dp).size(16.dp))
 }

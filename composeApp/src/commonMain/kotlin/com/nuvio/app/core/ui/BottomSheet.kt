@@ -125,7 +125,7 @@ fun NuvioModalBottomSheet(
                         .padding(NuvioTokens.Space.s10)
                         .clip(SheetShape)
                         .background(containerColor)
-                        .border(NuvioTokens.Border.medium, tokens.colors.accent, SheetShape),
+                        .border(NuvioTokens.Border.thin, tokens.colors.borderSubtle, SheetShape),
                 ) {
                     if (showDragHandle) {
                         NuvioBottomSheetDragHandle(Modifier.align(Alignment.CenterHorizontally))

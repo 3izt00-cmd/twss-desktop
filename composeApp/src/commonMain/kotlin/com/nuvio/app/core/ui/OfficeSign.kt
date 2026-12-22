@@ -16,7 +16,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -84,11 +83,20 @@ internal class SpeechBubbleShape(
 }
 
 /** Squared corners for photos, badges and round-by-default buttons. */
-internal val SignCorner = RoundedCornerShape(5.dp)
+internal val SignCorner = RoundedCornerShape(10.dp)
 
-/** The double line around a door sign, on its own dark ground. */
+/** A quiet panel, one shade above the page and without any outline. */
 @Composable
-internal fun Modifier.signFrame(radius: Dp = 5.dp): Modifier {
+internal fun Modifier.signFrame(radius: Dp = 14.dp): Modifier {
+    val ground = MaterialTheme.nuvio.colors.surface
+    return drawBehind {
+        drawRoundRect(color = ground, cornerRadius = CornerRadius(maxOf(radius, 14.dp).toPx()))
+    }
+}
+
+/** The double line around the door sign; only the logo itself wears it. */
+@Composable
+private fun Modifier.logoFrame(radius: Dp): Modifier {
     val line = MaterialTheme.nuvio.colors.accent
     val ground = MaterialTheme.nuvio.colors.background
     return drawBehind {
@@ -116,31 +124,6 @@ internal fun Modifier.signFrame(radius: Dp = 5.dp): Modifier {
     }
 }
 
-/** The same double line along the bottom edge, used under page titles. */
-@Composable
-internal fun Modifier.signRule(): Modifier {
-    val line = MaterialTheme.nuvio.colors.accent
-    return drawWithContent {
-        drawContent()
-        drawRect(line, Offset(0f, size.height - 7.dp.toPx()), Size(size.width, 2.dp.toPx()))
-        drawRect(line.copy(alpha = line.alpha * 0.45f), Offset(0f, size.height - 2.dp.toPx()), Size(size.width, 1.dp.toPx()))
-    }
-}
-
-/** The same double line along the edge that faces the content, used by the sidebar. */
-@Composable
-internal fun Modifier.signEdge(): Modifier {
-    val line = MaterialTheme.nuvio.colors.accent
-    return drawBehind {
-        val thick = 2.dp.toPx()
-        val thin = 1.dp.toPx()
-        val gap = 5.dp.toPx()
-        val rtl = layoutDirection == LayoutDirection.Rtl
-        drawRect(line, Offset(if (rtl) gap - thick else size.width - gap, 0f), Size(thick, size.height))
-        drawRect(line.copy(alpha = line.alpha * 0.45f), Offset(if (rtl) 0f else size.width - thin, 0f), Size(thin, size.height))
-    }
-}
-
 /** The man with the briefcase and the woman at her desk. */
 @Composable
 internal fun OfficeFigures(modifier: Modifier = Modifier) {
@@ -152,7 +135,7 @@ internal fun OfficeFigures(modifier: Modifier = Modifier) {
 /** The whole logo: the two figures inside the sign. */
 @Composable
 internal fun OfficeSignMark(size: Dp, modifier: Modifier = Modifier) {
-    Box(modifier.size(size).signFrame(radius = size / 9)) {
+    Box(modifier.size(size).logoFrame(radius = size / 9)) {
         OfficeFigures(Modifier.fillMaxSize().padding(size / 6))
     }
 }
@@ -188,12 +171,12 @@ internal fun OfficeSwitch(
                 },
             )
             .drawBehind {
-                val stroke = 2.dp.toPx()
-                val corner = CornerRadius(5.dp.toPx())
+                val stroke = 1.dp.toPx()
+                val corner = CornerRadius(10.dp.toPx())
                 val fraction = if (layoutDirection == LayoutDirection.Rtl) 1f - position else position
                 drawRoundRect(if (checked) line else ground, cornerRadius = corner)
                 drawRoundRect(
-                    color = line.copy(alpha = if (checked) 1f else 0.6f),
+                    color = line.copy(alpha = if (checked) 1f else 0.25f),
                     topLeft = Offset(stroke / 2, stroke / 2),
                     size = Size(size.width - stroke, size.height - stroke),
                     cornerRadius = corner,
@@ -206,7 +189,7 @@ internal fun OfficeSwitch(
                     color = if (checked) ground else line.copy(alpha = 0.6f),
                     topLeft = Offset(left, gap),
                     size = Size(plate, plate),
-                    cornerRadius = CornerRadius(3.dp.toPx()),
+                    cornerRadius = CornerRadius(6.dp.toPx()),
                 )
                 if (checked) {
                     val mark = Path().apply {

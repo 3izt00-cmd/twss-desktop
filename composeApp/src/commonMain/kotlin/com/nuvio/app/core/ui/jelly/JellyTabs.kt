@@ -57,7 +57,7 @@ import com.nuvio.app.core.ui.visualNavIndex
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.abs
 
-private val JellyTabFocusShape = RoundedCornerShape(6.dp)
+private val JellyTabFocusShape = RoundedCornerShape(10.dp)
 
 private fun jellyTabLabelStyle(compactSize: Boolean, active: Boolean) = TextStyle(
     fontSize = if (compactSize) 12.sp else 13.sp,

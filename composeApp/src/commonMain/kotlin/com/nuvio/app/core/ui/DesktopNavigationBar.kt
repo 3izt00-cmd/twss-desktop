@@ -74,8 +74,7 @@ internal fun DesktopNavigationBar(
             .nuvioTrackTopBarFocus()
             .background(tokens.colors.background)
             .padding(contentPadding)
-            .height(DesktopNavigationBarHeight)
-            .signRule(),
+            .height(DesktopNavigationBarHeight),
     ) {
         val showBrand = maxWidth >= 980.dp
         val showLabels = maxWidth >= 640.dp
@@ -138,7 +137,7 @@ private fun OfficeTab(
     focusId: String,
 ) {
     val tokens = MaterialTheme.nuvio
-    val color = if (item.selected) tokens.colors.onAccent else tokens.colors.textSecondary
+    val color = if (item.selected) tokens.colors.accent else tokens.colors.textSecondary
     Row(
         modifier = Modifier
             .height(54.dp)
@@ -153,7 +152,7 @@ private fun OfficeTab(
             )
             .then(
                 if (item.selected) {
-                    Modifier.background(tokens.colors.accent, SpeechBubbleShape(BubbleTail.BottomCenter))
+                    Modifier.background(tokens.colors.surfaceCard, SpeechBubbleShape(BubbleTail.BottomCenter, radius = 12.dp))
                 } else {
                     Modifier
                 },

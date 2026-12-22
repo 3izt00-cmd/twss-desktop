@@ -191,7 +191,7 @@ fun NuvioScreenHeader(
     }
     val resolvedTopPadding = topPadding ?: if (includeStatusBarPadding) statusBarTop else NuvioTokens.Space.none
     Box(
-        modifier = modifier.fillMaxWidth().signRule(),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Row(
             modifier = Modifier

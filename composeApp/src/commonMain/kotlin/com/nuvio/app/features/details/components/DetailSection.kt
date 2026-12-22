@@ -1,7 +1,6 @@
 package com.nuvio.app.features.details.components
 
 import androidx.compose.foundation.layout.padding
-import com.nuvio.app.core.ui.signFrame
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -43,12 +42,12 @@ fun DetailSectionTitle(
         val titleSize = if (maxWidth >= 720.dp) 22.sp else 20.sp
         Text(
             text = title,
-            modifier = Modifier.signFrame().padding(horizontal = 16.dp, vertical = 7.dp),
+            modifier = Modifier.padding(vertical = 4.dp),
             style = MaterialTheme.typography.titleLarge.copy(
                 fontSize = titleSize,
                 fontWeight = FontWeight.SemiBold,
             ),
-            color = MaterialTheme.colorScheme.onBackground,
+            color = MaterialTheme.colorScheme.primary,
         )
     }
 }

@@ -110,7 +110,7 @@ fun SkipIntroButton(
         exit = fadeOut(tween(200)) + scaleOut(tween(200), targetScale = 0.8f),
         modifier = modifier,
     ) {
-        val shape = RoundedCornerShape(6.dp)
+        val shape = RoundedCornerShape(10.dp)
         Column(
             modifier = Modifier
                 .width(IntrinsicSize.Max)

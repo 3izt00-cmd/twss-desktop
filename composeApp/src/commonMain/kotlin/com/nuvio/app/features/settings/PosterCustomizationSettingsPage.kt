@@ -563,10 +563,10 @@ private fun CardDepthPreviewCard(
                     Brush.verticalGradient(
                         0f to Color.Transparent,
                         0.42f to Color.Transparent,
-                        0.56f to Color.Black.copy(alpha = 0.20f),
-                        0.70f to Color.Black.copy(alpha = 0.45f),
-                        0.84f to Color.Black.copy(alpha = 0.68f),
-                        1f to Color.Black.copy(alpha = 0.92f),
+                        0.56f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.20f),
+                        0.70f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.45f),
+                        0.84f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.68f),
+                        1f to com.nuvio.app.core.ui.SoftShade.copy(alpha = 0.92f),
                     ),
                 ),
         )
@@ -600,7 +600,7 @@ private fun CardDepthTuningPad(
 ) {
     val maxEdge = 70f
     val maxSheen = 25f
-    val shape = RoundedCornerShape(6.dp)
+    val shape = RoundedCornerShape(10.dp)
     val thumbColor = MaterialTheme.colorScheme.primary
     val gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
     val currentEdge by rememberUpdatedState(edgeStrength)

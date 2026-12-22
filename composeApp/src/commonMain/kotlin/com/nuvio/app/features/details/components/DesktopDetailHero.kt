@@ -320,7 +320,7 @@ fun DesktopDetailHero(
                     end = pageHorizontalPadding,
                     top = 200.dp,
                     bottom = space.s32,
-                )
+                ),
             horizontalArrangement = Arrangement.spacedBy(space.s40),
             verticalAlignment = Alignment.Bottom,
         ) {
